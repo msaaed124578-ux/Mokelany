@@ -142,39 +142,6 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
 
 <main class="wrap">
 
-<section class="card" id="calc" aria-labelledby="calcH">
-  <h2 id="calcH">حاسبة السعر</h2>
-  <p class="sub">اكتب ساعة البداية والنهاية، وعداد العربية في آخر المشوار، والسعر يظهر على طول.</p>
-
-  <div class="row two">
-    <div class="f">
-      <label class="l" for="c_from">ساعة البداية</label>
-      <input id="c_from" type="time" value="09:00">
-    </div>
-    <div class="f">
-      <label class="l" for="c_to">ساعة النهاية</label>
-      <input id="c_to" type="time" value="14:00">
-    </div>
-    <div class="f">
-      <label class="l" for="c_km">عداد العربية (كم)</label>
-      <input id="c_km" type="number" inputmode="numeric" min="0" placeholder="مثلاً 130">
-      <div class="hint">إجمالي الكيلومترات اللي اتمشتها في المشوار، مش الزيادة.</div>
-    </div>
-  </div>
-  <p class="hint" id="c_rule">أي جزء من الساعة بيتحسب ساعة كاملة. وكل ساعة محسوبة فيها 20 كم.</p>
-
-  <div class="est" aria-live="polite">
-    <div class="t"><span>الإجمالي التقديري</span><strong id="c_tot">1,400 ج.م</strong></div>
-    <ul id="c_det"></ul>
-  </div>
-  <p class="hint" id="c_extra"></p>
-  <button type="button" class="go" id="c_copy">انسخ السعر</button>
-  <p class="hint" id="c_msg" hidden></p>
-  <p class="hint" id="c_air">المطار ليه حسابه لوحده: من 500 لـ 1000 ج.م حسب المنطقة، مش بالوقت والعداد.</p>
-  <p class="sub" style="margin:14px 0 0">لو السعر مناسب، <a href="#book" style="color:#b97d00;font-weight:800;text-decoration:underline">احجز من هنا</a>.</p>
-</section>
-
-
 <section class="card" id="book" aria-labelledby="bk">
   <h2 id="bk">احسب سعرك واحجز</h2>
   <p class="sub">اختار الباقة، وشوف التكلفة التقريبية، وبعدين ابعت الطلب على واتساب.</p>
@@ -248,6 +215,38 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
   <details><summary>لو المشوار خد وقت أكتر؟</summary><p>كل ساعة إضافية بـ 300 ج.م.</p></details>
   <details><summary>سعر المطار بيتحدد إزاي؟</summary><p>من 500 لـ 1000 ج.م حسب منطقتك والمسافة. ابعت مكانك ونرد عليك بالسعر النهائي قبل التأكيد.</p></details>
   <details><summary>الحجز بيتأكد إزاي؟</summary><p>بعد ما تبعت الطلب هنرد عليك على واتساب بتأكيد الموعد.</p></details>
+</section>
+
+<section class="card" id="calc" aria-labelledby="calcH">
+  <h2 id="calcH">حاسبة السعر</h2>
+  <p class="sub">اكتب ساعة البداية والنهاية، وعداد العربية في آخر المشوار، والسعر يظهر على طول.</p>
+
+  <div class="row two">
+    <div class="f">
+      <label class="l" for="c_from">ساعة البداية</label>
+      <input id="c_from" type="time" value="09:00">
+    </div>
+    <div class="f">
+      <label class="l" for="c_to">ساعة النهاية</label>
+      <input id="c_to" type="time" value="14:00">
+    </div>
+    <div class="f">
+      <label class="l" for="c_km">عداد العربية (كم)</label>
+      <input id="c_km" type="number" inputmode="numeric" min="0" placeholder="مثلاً 130">
+      <div class="hint">إجمالي الكيلومترات اللي اتمشتها في المشوار، مش الزيادة.</div>
+    </div>
+  </div>
+  <p class="hint" id="c_rule">أي جزء من الساعة بيتحسب ساعة كاملة. وكل ساعة محسوبة فيها 20 كم.</p>
+
+  <div class="est" aria-live="polite">
+    <div class="t"><span>الإجمالي التقديري</span><strong id="c_tot">1,400 ج.م</strong></div>
+    <ul id="c_det"></ul>
+  </div>
+  <p class="hint" id="c_extra"></p>
+  <button type="button" class="go" id="c_copy">انسخ السعر</button>
+  <p class="hint" id="c_msg" hidden></p>
+  <p class="hint" id="c_air">المطار ليه حسابه لوحده: من 500 لـ 1000 ج.م حسب المنطقة، مش بالوقت والعداد.</p>
+  <p class="sub" style="margin:14px 0 0">لو السعر مناسب، <a href="#book" style="color:#b97d00;font-weight:800;text-decoration:underline">احجز من هنا</a>.</p>
 </section>
 
 </main>
