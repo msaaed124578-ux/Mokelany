@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- نسخة 2026-12-19ب (فورم الحجز: الزرار بيفتح واتساب على طول بالرسالة كاملة، من غير شاشة تأكيد في النص) -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -62,8 +63,14 @@ input.bad{border-color:var(--err)}
 .est li{display:flex;justify-content:space-between}
 button.go{width:100%;margin-top:16px;background:var(--wa);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:12px;padding:14px;cursor:pointer;min-height:52px}
 button.go:active{transform:scale(.99)}
-.ok{display:none;background:#e7f6ee;border:1px solid var(--wa);border-radius:12px;padding:14px;margin-top:14px}
-.ok.show{display:block}
+.fb{margin-top:6px;text-align:center}
+.fb[hidden]{display:none}
+.fb-t{font:inherit;font-size:.85rem;font-weight:600;color:var(--muted);background:none;border:0;padding:6px 8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fb-b{margin-top:6px;background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:start}
+.fb-b[hidden]{display:none}
+.fb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fb-row button,.fb-row a{font:inherit;font-size:.88rem;font-weight:700;padding:8px 14px;border-radius:9px;border:1.5px solid var(--wa);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;line-height:1.4}
+.fb-row a{background:var(--wa);color:#fff}
 .grid{display:grid;gap:10px}
 @media(min-width:560px){.grid.c2{grid-template-columns:1fr 1fr}}
 .grid>div{border-inline-start:4px solid var(--amber);padding:2px 12px}
@@ -73,7 +80,11 @@ details{border-bottom:1px solid var(--line);padding:10px 0}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:6px;font-size:.95rem}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 18px 30px}
-.wa-fab{position:fixed;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--wa);color:#fff;text-decoration:none;font-weight:800;text-align:center;border-radius:999px;padding:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}
+.wa-fab{position:fixed;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--wa);color:#fff;text-decoration:none;font-weight:800;text-align:center;border-radius:999px;padding:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5;transition:opacity .18s ease,transform .18s ease}
+.wa-fab.hide{opacity:0;transform:translateY(140%);pointer-events:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#okMsg{white-space:pre-wrap;text-align:start;background:#fff;border:1px solid #cfe9d8;border-radius:10px;padding:10px;margin:0;font-size:.85rem;line-height:1.7;max-height:300px;overflow:auto}
+#okMsg:empty{display:none}
 @media(min-width:760px){.wa-fab{inset-inline-start:auto;width:230px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -133,6 +144,7 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
 /* ===== أسعار الصرف: قراءة لحظية عند فتح الصفحة، مع سعر محفوظ كبديل ===== */
 (function () {
   "use strict";
+  /* السعر المحفوظ (احتياطي): كام جنيه للريال وكام للدولار + تاريخه */
   var FALLBACK = { sar: 14.44, usd: 54.15, date: "2026-12-19", src: "open.er-api.com" };
   var live = null, started = false, loading = true, lastTot = null, lastCalc = null;
 
@@ -178,6 +190,7 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
     });
   }
 
+  /* لازم السعر يبقى منطقي: الريال حوالين 14.4 جنيه والدولار حوالين 54، ونسبة الدولار/الريال ~3.75 */
   function valid(s, u) {
     return s > 8 && s < 30 && u > 20 && u < 150 && (u / s) > 3.2 && (u / s) < 4.2;
   }
@@ -204,6 +217,7 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
     });
   }
 
+  /* المصدر الأول هو الأحدث يوميًا؛ لو اتأخر أو وقع بنجرب البدائل بالتوازي */
   function firstValid() {
     return fetchOne(SOURCES[0], 3500).then(function (r) { return r; },
       function () { return raceSources(SOURCES.slice(1)); });
@@ -385,7 +399,13 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
     <div class="row"><div class="f"><label class="l" for="nt">ملاحظات (اختياري)</label><textarea id="nt" placeholder="شنط كتير، كرسي أطفال، مشاوير متعددة..."></textarea></div></div>
 
     <button class="go" type="submit">ابعت طلب الحجز على واتساب</button>
-    <div class="ok" id="ok" role="status"><b>تم تجهيز طلبك.</b> لو واتساب ما فتحش تلقائيًا، <a id="okLink" href="#" target="_blank" rel="noopener">اضغط هنا</a>. الحجز بيتأكد بعد ردنا عليك. <button type="button" id="cp" style="font:inherit;font-weight:600;margin-top:8px;padding:6px 12px;border:1.5px solid var(--wa);border-radius:8px;background:#fff;cursor:pointer">نسخ الرسالة</button></div>
+    <div class="fb" id="fb" hidden>
+      <button type="button" class="fb-t" id="fbT" aria-expanded="false" aria-controls="fbB">لو واتساب ما فتحش؟ الرسالة جاهزة هنا</button>
+      <div class="fb-b" id="fbB" hidden>
+        <div id="okMsg" dir="rtl"></div>
+        <div class="fb-row"><button type="button" id="cp">نسخ الرسالة</button><a id="okLink" href="#" target="_blank" rel="noopener">افتح واتساب</a></div>
+      </div>
+    </div>
   </form>
 </section>
 
@@ -464,8 +484,6 @@ const CFG = {
         "8": {name: "باقة اليوم الكامل (8 ساعات)", h: 8, p: 2000},
         "air": {name: "توصيل/استقبال مطار القاهرة"} }
 };
-// true = على الموبايل يفتح تطبيق واتساب على طول | false = يعدي على صفحة واتساب الأول (أضمن لوصول الرسالة)
-const DIRECT = true;
 const $ = id => document.getElementById(id);
 // ===== اللغة =====
 let en = false;
@@ -487,8 +505,8 @@ const EN = {
 "التكلفة التقريبية":"Estimated cost","الاسم":"Name","رقم الواتساب":"WhatsApp number","التاريخ":"Date","ساعة الالتقاء":"Pick-up time",
 "مكان الالتقاء":"Pick-up location","الحي أو العنوان بالتفصيل":"District or full address","وجهتك (اختياري)":"Destination (optional)","المكان اللي رايحه":"Where you are going",
 "عدد الركاب":"Passengers","رقم الرحلة":"Flight number","ملاحظات (اختياري)":"Notes (optional)","شنط كتير، كرسي أطفال، مشاوير متعددة...":"Many bags, child seat, multiple stops...",
-"ابعت طلب الحجز على واتساب":"Send booking request on WhatsApp","تم تجهيز طلبك.":"Your request is ready.",
-"لو واتساب ما فتحش تلقائيًا،":"If WhatsApp did not open,","اضغط هنا":"tap here","نسخ الرسالة":"Copy message","تم النسخ":"Copied",". الحجز بيتأكد بعد ردنا عليك.":". The booking is confirmed once we reply.",
+"ابعت طلب الحجز على واتساب":"Send booking request on WhatsApp",
+"لو واتساب ما فتحش؟ الرسالة جاهزة هنا":"WhatsApp didn't open? Your message is here","افتح واتساب":"Open WhatsApp","نسخ الرسالة":"Copy message","تم النسخ":"Copied",
 "ليه مشوارك براحتك":"Why Your Ride, Your Way","سعر واضح":"Clear pricing","الباقة بسعر ثابت وقواعد الزيادة مكتوبة قدامك.":"A fixed package price, with extra-charge rules written upfront.",
 "التزام بالميعاد":"On time","الحجز المسبق معناه إن السائق جاهز قبل ميعادك.":"Booking ahead means your driver is ready before you are.",
 "سيارة مريحة":"Comfortable car","هيونداي إلنترا AD بتكييف قوي ومساحة للشنط.":"Hyundai Elantra AD with strong A/C and room for bags.",
@@ -502,6 +520,10 @@ const EN = {
 "السعر النهائي حسب منطقتك، نحدده معاك على واتساب":"Final price depends on your area; we confirm it on WhatsApp",
 "اكتب اسمك":"Enter your name","اكتب رقم موبايل مصري صحيح":"Enter a valid Egyptian mobile number","اختار تاريخ من النهارده":"Choose today or a later date","اختار الساعة":"Choose a time","اكتب مكان الالتقاء":"Enter the pick-up location"
 };
+Object.assign(EN, {
+"عايز أحجز مشوار مع مشوارك براحتك":"I'd like to book a ride with Your Ride, Your Way",
+"النسخ مش متاح في المتصفح ده. حدد الرسالة وانسخها.":"Copying is blocked in this browser. Select the message and copy it."
+});
 const T = s => en ? (EN[s] || s) : s;
 const AR_TITLE = document.title, AR_DESC = document.querySelector('meta[name=description]').content;
 function setLang(l) {
@@ -510,7 +532,7 @@ function setLang(l) {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
     const el = n.parentNode;
-    if (el.closest("script,style,#det,#tot,.err,#lang,.fx,#fxNote")) continue;
+    if (el.closest("script,style,#det,#tot,.err,#lang,.fx,#fxNote,#okMsg")) continue;
     if (n._ar === undefined) { if (!/[\u0600-\u06FF]/.test(n.nodeValue)) continue; n._ar = n.nodeValue; }
     const ar = n._ar.trim();
     n.nodeValue = en ? n._ar.replace(ar, EN[ar] || ar.replace(/ج\.م/g, "EGP")) : n._ar;
@@ -519,6 +541,7 @@ function setLang(l) {
   document.title = en ? "Your Ride, Your Way | Private Driver by the Hour in Cairo" : AR_TITLE;
   document.querySelector('meta[name=description]').content = en ? "Book a private driver in Cairo by the hour: 3, 5 or 8-hour packages and Cairo airport transfers. Modern Hyundai Elantra, clear prices, WhatsApp confirmation." : AR_DESC;
   $("lang").textContent = en ? "عربي" : "EN";
+  $("fab").href = fabHref();
   document.querySelectorAll(".err").forEach(e => e.textContent = "");
   document.querySelectorAll("input.bad").forEach(e => e.classList.remove("bad"));
   calc();
@@ -529,10 +552,32 @@ const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US") + (en ? "
 const toEn = s => s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const sel = () => document.querySelector('input[name=pk]:checked').value;
 
+// بنظف اللي المستخدم بيكتبه: حروف مخفية، مسافات زيادة، أرقام عربية
+const clean = s => toEn(String(s == null ? "" : s))
+  .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00AD]/g, "")
+  .replace(/[\u00A0\u2000-\u200A\u3000]/g, " ")
+  .replace(/\s+/g, " ").trim();
+// بناخد قيمة الحقل من غير ما نتوه لو المتصفح رجّع فاضي وهو مكتوب قدام العميل
+function val(id) {
+  const el = $(id); if (!el) return "";
+  const now = clean(el.value);
+  if (now) { el._last = now; return now; }
+  return el._last || "";
+}
+const PHONE_RE = /^01[0125]\d{8}$/;
+function normPhone(raw) {
+  let d = toEn(clean(raw)).replace(/[^\d]/g, "");
+  if (d.indexOf("0020") === 0) d = d.slice(4);
+  else if (d.length > 11 && d.indexOf("20") === 0) d = d.slice(2);
+  if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
+  return d;
+}
+function todayStr() { return new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+
 $("callLink").href = "tel:" + CFG.phone;
-$("fab").href = "https://wa.me/" + CFG.whatsapp;
-const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-$("dt").min = today;
+function fabHref() { return "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(T("عايز أحجز مشوار مع مشوارك براحتك")); }
+$("fab").href = fabHref();
+$("dt").min = todayStr();
 
 function calc() {
   const k = sel(), air = k === "air", p = CFG.pk[k];
@@ -554,62 +599,106 @@ function calc() {
 document.querySelectorAll("input[name=pk],#km,#xh").forEach(e => e.addEventListener("input", calc));
 calc();
 
-// الاسم حرفين أو أكتر، ورسالة الخطأ بتختفي أول ما العميل يكتب
+const RULES = {
+  nm: v => v.length >= 2,
+  ph: v => PHONE_RE.test(normPhone(v)),
+  dt: v => !!v && v >= todayStr(),
+  tm: v => !!v,
+  pu: v => v.length >= 2
+};
 function check() {
   let ok = true;
-  const rule = (id, bad, msg) => { $(id).classList.toggle("bad", bad); $("e_" + id).textContent = bad ? T(msg) : ""; if (bad) ok = false; };
-  rule("nm", $("nm").value.trim().length < 2, "اكتب اسمك");
-  const ph = toEn($("ph").value).replace(/[\s\-]/g, "");
-  rule("ph", !/^(01[0125]\d{8}|\+?201[0125]\d{8})$/.test(ph), "اكتب رقم موبايل مصري صحيح");
-  rule("dt", !$("dt").value || $("dt").value < today, "اختار تاريخ من النهارده");
-  rule("tm", !$("tm").value, "اختار الساعة");
-  rule("pu", $("pu").value.trim().length < 3, "اكتب مكان الالتقاء");
+  const rule = (id, bad, msg) => { const f = $(id); f.classList.toggle("bad", bad); $("e_" + id).textContent = bad ? T(msg) : ""; if (bad) ok = false; };
+  rule("nm", !RULES.nm(val("nm")), "اكتب اسمك");
+  rule("ph", !RULES.ph(val("ph")), "اكتب رقم موبايل مصري صحيح");
+  rule("dt", !RULES.dt(val("dt")), "اختار تاريخ من النهارده");
+  rule("tm", !RULES.tm(val("tm")), "اختار الساعة");
+  rule("pu", !RULES.pu(val("pu")), "اكتب مكان الالتقاء");
   return ok;
 }
+// بنشيل رسالة الخطأ أول ما الحقل يتصلح، وبنفتكر آخر قيمة اتكتبت في كل حقل
 ["nm", "ph", "dt", "tm", "pu"].forEach(id => {
-  const clr = () => { $(id).classList.remove("bad"); $("e_" + id).textContent = ""; };
-  $(id).addEventListener("input", clr); $(id).addEventListener("change", clr);
+  const f = $(id);
+  const sync = () => { f._last = clean(f.value); if (RULES[id](val(id))) { f.classList.remove("bad"); $("e_" + id).textContent = ""; } };
+  f.addEventListener("input", sync); f.addEventListener("change", sync); f.addEventListener("blur", sync);
 });
 
-// بيتبدّل بنسخة Firebase في آخر الصفحة (window.saveBooking)
-async function saveBooking(data) { /* Firebase */ }
+// جاهز لربط Firebase في المرحلة 2: هنحفظ الحجز هنا قبل فتح واتساب
+async function saveBooking(data) { /* TODO: Firebase */ }
 
-$("f").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  if (!check()) { document.querySelector(".bad")?.focus(); return; }
+function bookingData() {
   const k = sel(), p = CFG.pk[k], c = calc();
-  const data = { package: k, name: $("nm").value.trim(), phone: toEn($("ph").value).trim(), date: $("dt").value, time: $("tm").value,
-    pickup: $("pu").value.trim(), dest: $("ds").value.trim(), pax: $("pa").value, flight: $("fl").value.trim(), notes: $("nt").value.trim(),
+  const data = { package: k, name: val("nm"), phone: normPhone(val("ph")), date: val("dt"), time: val("tm"),
+    pickup: val("pu"), dest: clean($("ds").value), pax: $("pa").value, flight: clean($("fl").value), notes: clean($("nt").value),
     estimate: c ? c.total : null, createdAt: new Date().toISOString() };
-  const kmV = k === "air" ? 0 : (parseFloat(toEn($("km").value)) || 0);
-  const xhV = k === "air" ? 0 : Math.max(0, parseInt(toEn($("xh").value)) || 0);
-  const extras = [kmV ? "المسافة المتوقعة: " + kmV + " كم" : "", xhV ? "ساعات إضافية متوقعة: " + xhV : ""].filter(Boolean);
   const L = ["طلب حجز جديد – مشوارك براحتك", "الباقة: " + p.name, "الاسم: " + data.name, "الواتساب: " + data.phone,
     "التاريخ: " + data.date + " الساعة " + data.time, "مكان الالتقاء: " + data.pickup];
   if (data.dest) L.push("الوجهة: " + data.dest);
   L.push("عدد الركاب: " + data.pax);
   if (k === "air" && data.flight) L.push("رقم الرحلة: " + data.flight);
-  extras.forEach(x => L.push(x));
   if (c) L.push("التكلفة التقريبية: " + money(c.total));
   if (c && window.FX) L.push("المعادل وقت الحجز: " + FX.message(c.total));
   if (data.notes) L.push("ملاحظات: " + data.notes);
   if (en) L.push("لغة العميل: إنجليزي");
-  const msg = L.join("\n"); window._msg = msg;
-  data.notes = [data.notes].concat(extras).filter(Boolean).join(" • ");
-  try { navigator.clipboard.writeText(msg).catch(() => {}); } catch (e) {}   // نسخة احتياطية للرسالة جوه الضغطة نفسها
-  const url = "https://api.whatsapp.com/send?phone=" + CFG.whatsapp + "&text=" + encodeURIComponent(msg);
-  $("okLink").href = url; $("ok").classList.add("show");
-  try { await Promise.race([saveBooking(data), new Promise(r => setTimeout(r, 2500))]); } catch (e) { console.error(e); }
-  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (DIRECT && mobile) {
-    location.href = "whatsapp://send/?phone=" + CFG.whatsapp + "&text=" + encodeURIComponent(msg) + "&type=phone_number&app_absent=0";
-    return;
-  }
-  if (!mobile && window.open(url, "_blank")) return;
-  location.href = url;
+  return { msg: L.join("\n"), data: data };
+}
+
+const waUrl = msg => "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(msg);
+
+$("f").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (!check()) { document.querySelector(".bad")?.focus(); return; }
+  const b = bookingData(), url = waUrl(b.msg);
+  // الرسالة واللينك بيتجهزوا في الخلفية، من غير أي شاشة أو خطوة في النص
+  window._msg = b.msg;
+  $("okMsg").textContent = b.msg;
+  $("okLink").href = url;
+  $("fab").classList.add("hide");
+  // الحفظ في الخلفية، من غير ما يعطّل فتح واتساب
+  try { Promise.resolve(saveBooking(b.data)).catch(e => console.error(e)); } catch (e) { console.error(e); }
+  // فتح واتساب فورًا وإحنا لسه جوه ضغطة الزرار، من غير أي انتظار
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) location.href = url;
+  else { const w = window.open(url, "_blank"); if (!w) location.href = url; }
+  // خط احتياطي صغير: بيتكشف تحت الزرار بس لو واتساب ما فتحش (الصفحة فضلت ظاهرة)
+  const fb = $("fb");
+  const t = setTimeout(() => { fb.hidden = false; }, 1500);
+  document.addEventListener("visibilitychange", () => {
+    clearTimeout(t);
+    if (document.hidden) fb.hidden = false;   // واتساب اتفتح: السطر يبقى موجود لو رجع للصفحة
+  }, { once: true });
 });
-$("cp").addEventListener("click", async () => { try { await navigator.clipboard.writeText(window._msg || ""); $("cp").textContent = T("تم النسخ"); } catch (e) {} });
+
+async function copyToClipboard(t) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); return true; } } catch (e) {}
+  try {
+    const a = document.createElement("textarea");
+    a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.top = "-1000px"; a.style.opacity = "0";
+    document.body.appendChild(a); a.focus(); a.select();
+    if (a.setSelectionRange) a.setSelectionRange(0, a.value.length);
+    const ok = document.execCommand("copy"); document.body.removeChild(a); return ok;
+  } catch (e) { return false; }
+}
+
+$("fbT").addEventListener("click", () => {
+  const open = $("fbB").hidden;
+  $("fbB").hidden = !open;
+  $("fbT").setAttribute("aria-expanded", open ? "true" : "false");
+});
+$("cp").addEventListener("click", async () => {
+  const ok = await copyToClipboard(window._msg || "");
+  const btn = $("cp");
+  btn.textContent = T(ok ? "تم النسخ" : "النسخ مش متاح في المتصفح ده. حدد الرسالة وانسخها.");
+  setTimeout(() => { btn.textContent = T("نسخ الرسالة"); }, 2500);
+});
 $("lang").addEventListener("click", () => setLang(en ? "ar" : "en"));
+
+// زرار واتساب العايم يختفي وهو فوق زرار الإرسال، عشان ميتغطّاش عليه
+(function () {
+  const fab = $("fab"), btn = document.querySelector("#f button[type=submit]");
+  if (!fab || !btn || !window.IntersectionObserver) return;
+  new IntersectionObserver(es => { es.forEach(e => fab.classList.toggle("hide", e.isIntersecting || !$("fb").hidden)); }, { threshold: 0.2 }).observe(btn);
+})();
+
 try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch (e) {}
 </script>
 <script>
@@ -659,6 +748,7 @@ Object.assign(EN, {
   }
   function dur(m) {
     var h = Math.floor(m / 60), r = m % 60;
+    if (!h) return en ? r + " min" : arM(r);
     if (en) return h + " h" + (r ? " " + r + " min" : "");
     return arH(h) + (r ? " و" + arM(r) : "");
   }
@@ -719,7 +809,7 @@ Object.assign(EN, {
     $("c_tot").textContent = money(total);
     if (window.FX) FX.setTotal("c_tot", total);
     var L = [];
-    L.push(row(en ? "Duration" : "المدة", en ? from + " to " + to + " · " + hours + " h" : "من " + from + " لـ " + to + " · " + arH(hours)));
+    L.push(row(en ? "Duration" : "المدة", en ? from + " to " + to + " · " + hours + " h" : "من " + from + " لـ " + to + " · " + hours + " ساعات"));
     L.push(row((en ? "Package " : "باقة ") + pkg.h + (en ? " hours" : " ساعات"), money(pkg.p)));
     if (extra) L.push(row(extraLabel(extra), money(cH)));
     L.push(row(en ? "Included distance" : "مسافة مشمولة", incl + (en ? " km" : " كم")));
@@ -735,7 +825,7 @@ Object.assign(EN, {
     } else if (m % 60) {
       $("c_extra").textContent = en
         ? "The trip is " + dur(m) + ", counted as " + hours + " hours: any part of an hour counts as a full hour."
-        : "المشوار " + dur(m) + "، واتحسب " + arH(hours) + ": أي جزء من الساعة بيتحسب ساعة كاملة.";
+        : "المشوار " + dur(m) + "، واتحسب " + hours + " ساعات: أي جزء من الساعة بيتحسب ساعة كاملة.";
       $("c_extra").hidden = false;
     }
 
@@ -775,9 +865,7 @@ Object.assign(EN, {
     }
     var okMsg = en ? "Price copied. You can send it to the customer on WhatsApp." : "تم نسخ السعر، تقدر تبعته للعميل على واتساب.";
     var badMsg = en ? "Copying is blocked in this browser. Select the price and copy it." : "النسخ مش متاح في المتصفح ده. حدد السعر وانسخه.";
-    try {
-      navigator.clipboard.writeText(copyText(q)).then(function () { say(okMsg, true); }, function () { say(badMsg, false); });
-    } catch (e) { say(badMsg, false); }
+    copyToClipboard(copyText(q)).then(function (ok) { say(ok ? okMsg : badMsg, ok); }, function () { say(badMsg, false); });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("#c_from,#c_to,#c_km"), function (e) {
