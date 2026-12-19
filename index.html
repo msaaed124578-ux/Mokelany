@@ -581,16 +581,21 @@ $("f").addEventListener("submit", async ev => {
   const data = { package: k, name: $("nm").value.trim(), phone: toEn($("ph").value).trim(), date: $("dt").value, time: $("tm").value,
     pickup: $("pu").value.trim(), dest: $("ds").value.trim(), pax: $("pa").value, flight: $("fl").value.trim(), notes: $("nt").value.trim(),
     estimate: c ? c.total : null, createdAt: new Date().toISOString() };
+  const kmV = k === "air" ? 0 : (parseFloat(toEn($("km").value)) || 0);
+  const xhV = k === "air" ? 0 : Math.max(0, parseInt(toEn($("xh").value)) || 0);
+  const extras = [kmV ? "المسافة المتوقعة: " + kmV + " كم" : "", xhV ? "ساعات إضافية متوقعة: " + xhV : ""].filter(Boolean);
   const L = ["طلب حجز جديد – مشوارك براحتك", "الباقة: " + p.name, "الاسم: " + data.name, "الواتساب: " + data.phone,
     "التاريخ: " + data.date + " الساعة " + data.time, "مكان الالتقاء: " + data.pickup];
   if (data.dest) L.push("الوجهة: " + data.dest);
   L.push("عدد الركاب: " + data.pax);
   if (k === "air" && data.flight) L.push("رقم الرحلة: " + data.flight);
+  extras.forEach(x => L.push(x));
   if (c) L.push("التكلفة التقريبية: " + money(c.total));
   if (c && window.FX) L.push("المعادل وقت الحجز: " + FX.message(c.total));
   if (data.notes) L.push("ملاحظات: " + data.notes);
   if (en) L.push("لغة العميل: إنجليزي");
   const msg = L.join("\n"); window._msg = msg;
+  data.notes = [data.notes].concat(extras).filter(Boolean).join(" • ");
   try { navigator.clipboard.writeText(msg).catch(() => {}); } catch (e) {}   // نسخة احتياطية للرسالة جوه الضغطة نفسها
   const url = "https://api.whatsapp.com/send?phone=" + CFG.whatsapp + "&text=" + encodeURIComponent(msg);
   $("okLink").href = url; $("ok").classList.add("show");
