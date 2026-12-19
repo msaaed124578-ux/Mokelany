@@ -121,6 +121,207 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
 #calc .pk .box { min-height: 66px; }
 @media (min-width: 560px) { #calc .est .t strong { font-size: 2.4rem; } }
 </style>
+<style>
+/* أسعار الصرف */
+.fx{display:block;font-size:.74rem;font-weight:700;color:#8a6a00;margin-top:3px;line-height:1.4;white-space:nowrap}
+#fxNote{font-size:.8rem;color:#6b5a10;margin:12px 0 0;line-height:1.7;white-space:pre-line;background:#fffbea;border:1px solid #f0e2ad;border-radius:10px;padding:8px 11px}
+.est .amt{display:flex;flex-direction:column;align-items:flex-start}
+.est .fxline{font-size:.85rem;color:#ffd36b;margin-top:4px;font-weight:700}
+.est .fxline:empty{display:none}
+</style>
+<script>
+/* ===== أسعار الصرف: قراءة لحظية عند فتح الصفحة، مع سعر محفوظ كبديل ===== */
+(function () {
+  "use strict";
+  /* السعر المحفوظ (احتياطي): كام جنيه للريال وكام للدولار + تاريخه */
+  var FALLBACK = { sar: 14.44, usd: 54.15, date: "2026-12-19", src: "open.er-api.com" };
+  var live = null, started = false, loading = true, lastTot = null, lastCalc = null;
+
+  var SOURCES = [
+    { name: "open.er-api.com", url: "https://open.er-api.com/v6/latest/EGP",
+      read: function (j) {
+        if (!j || j.result !== "success" || !j.rates || !j.rates.SAR || !j.rates.USD) throw new Error("shape");
+        return { sar: 1 / j.rates.SAR, usd: 1 / j.rates.USD, date: j.time_last_update_utc };
+      } },
+    { name: "currency-api/jsDelivr", url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/egp.json",
+      read: function (j) {
+        var r = j && (j.egp || j);
+        if (!r || !r.sar || !r.usd) throw new Error("shape");
+        return { sar: 1 / r.sar, usd: 1 / r.usd, date: j.date };
+      } },
+    { name: "currency-api/Cloudflare", url: "https://latest.currency-api.pages.dev/v1/currencies/egp.json",
+      read: function (j) {
+        var r = j && (j.egp || j);
+        if (!r || !r.sar || !r.usd) throw new Error("shape");
+        return { sar: 1 / r.sar, usd: 1 / r.usd, date: j.date };
+      } }
+  ];
+
+  var AR_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  var EN_M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function isEn() { return document.documentElement.lang === "en"; }
+  function cur() { return live || FALLBACK; }
+  function per() { return isEn() ? cur().usd : cur().sar; }
+
+  function getJSON(url, ms) {
+    return new Promise(function (res, rej) {
+      var done = false, ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { done = true; if (ctl) { try { ctl.abort(); } catch (e) {} } rej(new Error("timeout")); }, ms);
+      fetch(url, ctl ? { signal: ctl.signal, cache: "no-store" } : { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (done) return; clearTimeout(timer); res(j);
+      }, function (e) {
+        if (done) return; clearTimeout(timer); rej(e);
+      });
+    });
+  }
+
+  /* لازم السعر يبقى منطقي: الريال حوالين 14.4 جنيه والدولار حوالين 54، ونسبة الدولار/الريال ~3.75 */
+  function valid(s, u) {
+    return s > 8 && s < 30 && u > 20 && u < 150 && (u / s) > 3.2 && (u / s) < 4.2;
+  }
+
+  function fetchOne(src, ms) {
+    return getJSON(src.url, ms).then(function (j) {
+      var d = src.read(j);
+      if (!valid(d.sar, d.usd)) throw new Error("implausible");
+      return { sar: d.sar, usd: d.usd, date: d.date, src: src.name, at: new Date() };
+    });
+  }
+
+  function raceSources(list) {
+    return new Promise(function (resolve) {
+      if (!list.length) { resolve(null); return; }
+      var done = false, pending = list.length;
+      list.forEach(function (src) {
+        fetchOne(src, 5000).then(function (r) {
+          if (!done) { done = true; resolve(r); }
+        }, function () {
+          if (--pending === 0 && !done) { done = true; resolve(null); }
+        });
+      });
+    });
+  }
+
+  /* المصدر الأول هو الأحدث يوميًا؛ لو اتأخر أو وقع بنجرب البدائل بالتوازي */
+  function firstValid() {
+    return fetchOne(SOURCES[0], 3500).then(function (r) { return r; },
+      function () { return raceSources(SOURCES.slice(1)); });
+  }
+
+  function amount(egp) {
+    var p = per();
+    if (!(p > 0)) return "";
+    var v = egp / p;
+    return String(v >= 5 ? Math.round(v) : Math.round(v * 10) / 10);
+  }
+  function equiv(egp) { return isEn() ? "≈ $" + amount(egp) : "≈ " + amount(egp) + " ر.س"; }
+  function range(lo, hi) {
+    return isEn() ? "≈ $" + amount(lo) + "–$" + amount(hi) : "≈ " + amount(lo) + "–" + amount(hi) + " ر.س";
+  }
+  function rateNum(x) { return String(Math.round(x * 100) / 100); }
+  function parseDate(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtDate(d) {
+    if (!d) return "";
+    return isEn() ? d.getDate() + " " + EN_M[d.getMonth()] + " " + d.getFullYear()
+                  : d.getDate() + " " + AR_M[d.getMonth()] + " " + d.getFullYear();
+  }
+  function fmtTime(d) {
+    if (!d) return "";
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? (isEn() ? "AM" : "ص") : (isEn() ? "PM" : "م");
+    var h12 = h % 12; if (!h12) h12 = 12;
+    return h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap;
+  }
+
+  function paintNote() {
+    var el = document.getElementById("fxNote");
+    if (!el) return;
+    var c = cur(), d = parseDate(c.date), l1, l2 = [];
+    if (isEn()) {
+      l1 = "1 USD ≈ " + rateNum(c.usd) + " EGP";
+      if (live) {
+        if (d) l2.push("rate updated " + fmtDate(d));
+        l2.push("read " + fmtTime(live.at));
+        l2.push("source " + c.src);
+      } else if (loading) {
+        l2.push("reading the live rate now, showing the saved rate meanwhile");
+      } else {
+        l2.push("live rate unavailable right now, showing the saved rate");
+        if (d) l2.push("rate updated " + fmtDate(d));
+      }
+    } else {
+      l1 = "1 ريال سعودي ≈ " + rateNum(c.sar) + " ج.م";
+      if (live) {
+        if (d) l2.push("آخر تحديث للسعر " + fmtDate(d));
+        l2.push("اتقرأ " + fmtTime(live.at));
+        l2.push("المصدر " + c.src);
+      } else if (loading) {
+        l2.push("بنقرأ السعر اللحظي دلوقتي، والمعروض سعر محفوظ");
+      } else {
+        l2.push("السعر اللحظي مش متاح دلوقتي، والمعروض سعر محفوظ");
+        if (d) l2.push("آخر تحديث للسعر " + fmtDate(d));
+      }
+    }
+    el.textContent = l1 + "\n" + l2.join(" · ");
+  }
+
+  function paintPrices() {
+    var list = document.querySelectorAll("[data-egp], [data-egp-lo]");
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i], lo = el.getAttribute("data-egp-lo"), hi = el.getAttribute("data-egp-hi");
+      if (lo && hi) el.textContent = range(+lo, +hi);
+      else if (el.getAttribute("data-egp")) el.textContent = equiv(+el.getAttribute("data-egp"));
+    }
+  }
+
+  function paintTotal(id) {
+    var el = document.getElementById(id + "Fx");
+    if (!el) return;
+    var v = id === "tot" ? lastTot : lastCalc;
+    if (v === null || v === undefined) { el.textContent = ""; return; }
+    if (Object.prototype.toString.call(v) === "[object Array]") el.textContent = range(v[0], v[1]);
+    else el.textContent = equiv(v);
+  }
+
+  function render() { paintPrices(); paintTotal("tot"); paintTotal("c_tot"); paintNote(); }
+
+  function setTotal(id, v) { if (id === "tot") lastTot = v; else lastCalc = v; paintTotal(id); }
+
+  function summary() {
+    var c = cur();
+    return isEn() ? "1 USD = " + rateNum(c.usd) + " EGP" : "1 ر.س = " + rateNum(c.sar) + " ج.م";
+  }
+  function message(egp) {
+    return isEn() ? "≈ $" + amount(egp) + " (" + summary() + ")" : "≈ " + amount(egp) + " ر.س (" + summary() + ")";
+  }
+
+  window.FX = { render: render, setTotal: setTotal, equiv: equiv, summary: summary, message: message, live: function () { return live; } };
+
+  function boot() {
+    render();
+    var _s = window.setLang;
+    if (typeof _s === "function") window.setLang = function (l) { _s(l); render(); };
+    if (!started) {
+      started = true;
+      if (window.fetch) firstValid().then(function (r) { loading = false; if (r) live = r; render(); });
+      else loading = false;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+
 </head>
 <body>
 
@@ -148,11 +349,12 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
 
   <form id="f" novalidate>
     <div class="pk" role="radiogroup" aria-label="الباقة">
-      <label><input type="radio" name="pk" value="3"><span class="box"><span><b>3 ساعات – مشاوير سريعة</b><small>بنوك، عيادات، مصالح • 60 كم</small></span><span class="pr">900 ج.م</span></span></label>
-      <label><input type="radio" name="pk" value="5" checked><span class="box"><span><b>5 ساعات – نصف يوم <span class="pop">الأكثر طلبًا</span></b><small>اجتماعات، تسوق، زيارات • 100 كم</small></span><span class="pr">1,400 ج.م</span></span></label>
-      <label><input type="radio" name="pk" value="8"><span class="box"><span><b>8 ساعات – يوم كامل</b><small>شغل، ضيوف، تنقلات متعددة • 160 كم</small></span><span class="pr">2,000 ج.م</span></span></label>
-      <label><input type="radio" name="pk" value="air"><span class="box"><span><b>مطار القاهرة الدولي</b><small>استقبال أو توصيل، والسعر حسب منطقتك</small></span><span class="pr"><bdi dir="ltr">500–1000</bdi> ج.م</span></span></label>
+      <label><input type="radio" name="pk" value="3"><span class="box"><span><b>3 ساعات – مشاوير سريعة</b><small>بنوك، عيادات، مصالح • 60 كم</small></span><span class="pr">900 ج.م<small class="fx" data-egp="900"></small></span></span></label>
+      <label><input type="radio" name="pk" value="5" checked><span class="box"><span><b>5 ساعات – نصف يوم <span class="pop">الأكثر طلبًا</span></b><small>اجتماعات، تسوق، زيارات • 100 كم</small></span><span class="pr">1,400 ج.م<small class="fx" data-egp="1400"></small></span></span></label>
+      <label><input type="radio" name="pk" value="8"><span class="box"><span><b>8 ساعات – يوم كامل</b><small>شغل، ضيوف، تنقلات متعددة • 160 كم</small></span><span class="pr">2,000 ج.م<small class="fx" data-egp="2000"></small></span></span></label>
+      <label><input type="radio" name="pk" value="air"><span class="box"><span><b>مطار القاهرة الدولي</b><small>استقبال أو توصيل، والسعر حسب منطقتك</small></span><span class="pr"><bdi dir="ltr">500–1000</bdi> ج.م<small class="fx" data-egp-lo="500" data-egp-hi="1000"></small></span></span></label>
     </div>
+    <p class="hint" id="fxNote"></p>
 
     <div class="row two" id="extras">
       <div class="f"><label class="l" for="km">المسافة المتوقعة (اختياري)</label>
@@ -164,7 +366,7 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
     </div>
 
     <div class="est" aria-live="polite">
-      <div class="t"><span>التكلفة التقريبية</span><strong id="tot">1,400 ج.م</strong></div>
+      <div class="t"><span>التكلفة التقريبية</span><span class="amt"><strong id="tot">1,400 ج.م</strong><span class="fx fxline" id="totFx"></span></span></div>
       <ul id="det"></ul>
     </div>
 
@@ -239,7 +441,7 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
   <p class="hint" id="c_rule">أي جزء من الساعة بيتحسب ساعة كاملة. وكل ساعة محسوبة فيها 20 كم.</p>
 
   <div class="est" aria-live="polite">
-    <div class="t"><span>الإجمالي التقديري</span><strong id="c_tot">1,400 ج.م</strong></div>
+    <div class="t"><span>الإجمالي التقديري</span><span class="amt"><strong id="c_tot">1,400 ج.م</strong><span class="fx fxline" id="c_totFx"></span></span></div>
     <ul id="c_det"></ul>
   </div>
   <p class="hint" id="c_extra"></p>
@@ -309,7 +511,7 @@ function setLang(l) {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
     const el = n.parentNode;
-    if (el.closest("script,style,#det,#tot,.err,#lang")) continue;
+    if (el.closest("script,style,#det,#tot,.err,#lang,.fx,#fxNote")) continue;
     if (n._ar === undefined) { if (!/[\u0600-\u06FF]/.test(n.nodeValue)) continue; n._ar = n.nodeValue; }
     const ar = n._ar.trim();
     n.nodeValue = en ? n._ar.replace(ar, EN[ar] || ar.replace(/ج\.م/g, "EGP")) : n._ar;
@@ -337,13 +539,14 @@ function calc() {
   const k = sel(), air = k === "air", p = CFG.pk[k];
   $("extras").hidden = air; $("flWrap").hidden = !air;
   const det = $("det");
-  if (air) { $("tot").textContent = "500–1000" + (en ? " EGP" : " ج.م"); det.innerHTML = "<li><span>" + T("السعر النهائي حسب منطقتك، نحدده معاك على واتساب") + "</span></li>"; return null; }
+  if (air) { $("tot").textContent = "500–1000" + (en ? " EGP" : " ج.م"); if (window.FX) FX.setTotal("tot", [500, 1000]); det.innerHTML = "<li><span>" + T("السعر النهائي حسب منطقتك، نحدده معاك على واتساب") + "</span></li>"; return null; }
   const incl = p.h * CFG.kmPerHour;
   const km = parseFloat(toEn($("km").value)) || 0;
   const xh = Math.max(0, parseInt(toEn($("xh").value)) || 0);
   const exKm = Math.max(0, km - incl - xh * CFG.kmPerHour);
   const cKm = exKm * CFG.extraKm, cH = xh * CFG.extraHour, total = p.p + cKm + cH;
   $("tot").textContent = money(total);
+  if (window.FX) FX.setTotal("tot", total);
   det.innerHTML = `<li><span>${en ? "Package (" + incl + " km)" : "الباقة (" + incl + " كم)"}</span><span>${money(p.p)}</span></li>` +
     (xh ? `<li><span>${en ? xh + " extra hour(s)" : xh + " ساعة إضافية"}</span><span>${money(cH)}</span></li>` : "") +
     (exKm ? `<li><span>${en ? exKm + " extra km" : exKm + " كم زيادة"}</span><span>${money(cKm)}</span></li>` : "");
@@ -381,6 +584,7 @@ $("f").addEventListener("submit", async ev => {
   L.push("عدد الركاب: " + data.pax);
   if (k === "air" && data.flight) L.push("رقم الرحلة: " + data.flight);
   if (c) L.push("التكلفة التقريبية: " + money(c.total));
+  if (c && window.FX) L.push("المعادل وقت الحجز: " + FX.message(c.total));
   if (data.notes) L.push("ملاحظات: " + data.notes);
   if (en) L.push("لغة العميل: إنجليزي");
   const msg = L.join("\n"); window._msg = msg;
@@ -470,6 +674,7 @@ Object.assign(EN, {
 
     if (a === null || b === null) {
       $("c_tot").textContent = en ? "—" : "—";
+      if (window.FX) FX.setTotal("c_tot", null);
       $("c_det").innerHTML = "";
       $("c_extra").textContent = en ? "Enter the start and end time." : "اكتب ساعة البداية والنهاية.";
       $("c_extra").className = "err";
@@ -480,6 +685,7 @@ Object.assign(EN, {
     var m = b - a;
     if (m <= 0) {
       $("c_tot").textContent = "—";
+      if (window.FX) FX.setTotal("c_tot", null);
       $("c_det").innerHTML = "";
       $("c_extra").textContent = en ? "The end time must be after the start time." : "وقت النهاية لازم يكون بعد وقت البداية.";
       $("c_extra").className = "err";
@@ -497,6 +703,7 @@ Object.assign(EN, {
     var cH = extra * XH, cKm = exKm * XKM, total = pkg.p + cH + cKm;
 
     $("c_tot").textContent = money(total);
+    if (window.FX) FX.setTotal("c_tot", total);
     var L = [];
     L.push(row(en ? "Duration" : "المدة", en ? from + " to " + to + " · " + hours + " h" : "من " + from + " لـ " + to + " · " + hours + " ساعات"));
     L.push(row((en ? "Package " : "باقة ") + pkg.h + (en ? " hours" : " ساعات"), money(pkg.p)));
@@ -535,6 +742,7 @@ Object.assign(EN, {
       ? "Odometer: " + fmt(q.km) + " km" + (q.exKm ? " (" + fmt(q.exKm) + " extra km)" : "")
       : "العداد: " + fmt(q.km) + " كم" + (q.exKm ? " (" + fmt(q.exKm) + " كم زيادة)" : ""));
     L.push(en ? "Estimated total: " + money(q.total) : "الإجمالي التقديري: " + money(q.total));
+    if (window.FX) L.push(en ? "Equivalent at the current rate: " + FX.message(q.total) : "المعادل بسعر الصرف الحالي: " + FX.message(q.total));
     return L.join("\n");
   }
 
