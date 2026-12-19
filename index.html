@@ -1,1 +1,805 @@
-<script src="fix.js"></script>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشوارك براحتك | سائق خاص بالساعة في القاهرة بالحجز المسبق</title>
+<meta name="description" content="احجز سيارة بسائق في القاهرة بالساعة: 3 أو 5 أو 8 ساعات، وتوصيل مطار القاهرة. هيونداي إلنترا حديثة، أسعار واضحة، وتأكيد الحجز على واتساب.">
+<meta name="google-site-verification" content="3k-idP5Rtf-xOuZxsehJTrGR8ol-BcAqBn98L0lkEX4">
+<meta property="og:title" content="مشوارك براحتك – سائق خاص بالساعة في القاهرة">
+<meta property="og:description" content="باقات 3 و5 و8 ساعات وتوصيل المطار. احجز وأكّد على واتساب.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TaxiService","name":"مشوارك براحتك","areaServed":"Cairo, Egypt","description":"سيارة بسائق بالحجز المسبق بالساعات في القاهرة","priceRange":"900-2000 EGP"}
+</script>
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--line:#d9dde6;--bg:#f6f7fa;--card:#fff;--amber:#f2a900;--amber-d:#b97d00;--wa:#1a9e55;--err:#b3261e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:84px;padding-top:env(safe-area-inset-top,0px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff;padding:28px 0 56px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.top .r{display:flex;gap:8px;align-items:center}.lang{font:inherit;font-weight:800;font-size:.9rem;color:#fff;background:transparent;border:1px solid #5a6a96;border-radius:999px;padding:7px 14px;cursor:pointer}
+.brand{font-weight:800;font-size:1.15rem}
+.call{background:var(--amber);color:var(--ink);text-decoration:none;font-weight:800;padding:8px 16px;border-radius:999px;font-size:.95rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.3;font-weight:800;max-width:15em}
+header p{margin-top:12px;color:#cfd6e6;max-width:32em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{border:1px solid #3a4870;border-radius:999px;padding:3px 12px;font-size:.85rem;color:#e3e8f5}
+main{margin-top:-34px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(20,33,61,.12);margin-bottom:20px}
+h2{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.pk{display:grid;gap:10px}
+.pk label{display:block;cursor:pointer}
+.pk input{position:absolute;opacity:0}
+.pk .box{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:64px}
+.pk input:checked+.box{border-color:var(--amber);background:#fff8e6}
+.pk input:focus-visible+.box{outline:3px solid var(--amber);outline-offset:2px}
+.pk b{display:block;font-size:1.05rem}
+.pk small{color:var(--muted)}
+.pk .pr{font-weight:800;font-size:1.15rem;white-space:nowrap}
+.pop{background:var(--amber);color:var(--ink);font-size:.75rem;font-weight:800;border-radius:6px;padding:0 8px;margin-inline-start:6px}
+.row{display:grid;gap:12px;margin-top:14px}
+@media(min-width:560px){.row.two{grid-template-columns:1fr 1fr}}
+.f label.l{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:80px;resize:vertical}
+.hint{font-size:.82rem;color:var(--muted);margin-top:3px}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em}
+input.bad{border-color:var(--err)}
+.est{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;margin-top:16px}
+.est .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.est .t strong{font-size:1.6rem;color:var(--amber)}
+.est ul{list-style:none;padding:0;margin-top:6px;font-size:.88rem;color:#cfd6e6}
+.est li{display:flex;justify-content:space-between}
+button.go{width:100%;margin-top:16px;background:var(--wa);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:12px;padding:14px;cursor:pointer;min-height:52px}
+button.go:active{transform:scale(.99)}
+.ok{display:none;background:#e7f6ee;border:1px solid var(--wa);border-radius:12px;padding:14px;margin-top:14px}
+.ok.show{display:block}
+.grid{display:grid;gap:10px}
+@media(min-width:560px){.grid.c2{grid-template-columns:1fr 1fr}}
+.grid>div{border-inline-start:4px solid var(--amber);padding:2px 12px}
+.grid b{display:block}
+.grid span{color:var(--muted);font-size:.92rem}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:6px;font-size:.95rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 18px 30px}
+.wa-fab{position:fixed;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--wa);color:#fff;text-decoration:none;font-weight:800;text-align:center;border-radius:999px;padding:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}
+@media(min-width:760px){.wa-fab{inset-inline-start:auto;width:230px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+body{background:#eef1f7}
+.hero{background:radial-gradient(900px 420px at 88% -10%,rgba(242,169,0,.30),transparent 60%),linear-gradient(160deg,#0f1b33 0%,#1b3260 100%);position:relative;overflow:hidden;padding:22px 0 90px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative}
+.art{position:absolute;inset-inline-end:-40px;bottom:50px;width:min(340px,70vw);opacity:.07;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--amber);color:#0f1b33;display:grid;place-items:center;font-weight:800;font-size:1.25rem}
+.eyebrow{display:inline-block;background:rgba(242,169,0,.15);color:#ffd36b;border:1px solid rgba(242,169,0,.35);border-radius:999px;padding:2px 14px;font-size:.85rem;font-weight:600}
+.hero h1{margin-top:14px;font-size:clamp(2rem,8vw,3.2rem);line-height:1.25}
+.hero p{max-width:30em;font-size:1.02rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{text-decoration:none;font-weight:800;border-radius:14px;padding:13px 22px}
+.btn.pri{background:var(--amber);color:#0f1b33;box-shadow:0 8px 22px rgba(242,169,0,.35)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 6px;text-align:center}
+.stats b{display:block;font-size:1.15rem;color:#ffd36b}
+.stats span{display:block;font-size:.78rem;color:#cfd6e6;line-height:1.3}
+.card{border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(15,27,51,.10)}
+h2{display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--amber)}
+.pk .box{border-radius:16px;padding:14px 16px;transition:.15s}
+.pk input:checked+.box{box-shadow:0 6px 18px rgba(242,169,0,.28);background:linear-gradient(135deg,#fffaf0,#fff0c7)}
+.pk .pr{font-size:1.25rem}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(242,169,0,.25);outline:0}
+.est{background:linear-gradient(135deg,#0f1b33,#1d3560);border-radius:16px;padding:16px 18px}
+button.go{background:linear-gradient(135deg,#1fb264,#118a4b);box-shadow:0 10px 24px rgba(26,158,85,.35);border-radius:14px}
+.steps{list-style:none;padding:0;display:grid;gap:14px;margin-top:14px}
+.steps li{display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center}
+.steps i{grid-row:span 2;width:42px;height:42px;border-radius:12px;background:#0f1b33;color:var(--amber);display:grid;place-items:center;font-style:normal;font-weight:800}
+.steps span{color:var(--muted);font-size:.93rem}
+.grid>div{background:#f6f8fc;border-radius:12px;padding:12px 14px}
+footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
+</style>
+<style>
+/* حاسبة السعر */
+#calc .est .t { flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+#calc .est .t strong { font-size: 2.1rem; line-height: 1.2; }
+#calc .go { margin-top: 14px; }
+#calc #c_msg { margin-top: 8px; font-weight: 600; }
+#calc .pk .box { min-height: 66px; }
+@media (min-width: 560px) { #calc .est .t strong { font-size: 2.4rem; } }
+</style>
+<style>
+/* أسعار الصرف */
+.fx{display:block;font-size:.74rem;font-weight:700;color:#8a6a00;margin-top:3px;line-height:1.4;white-space:nowrap}
+#fxNote{font-size:.8rem;color:#6b5a10;margin:12px 0 0;line-height:1.7;white-space:pre-line;background:#fffbea;border:1px solid #f0e2ad;border-radius:10px;padding:8px 11px}
+.est .amt{display:flex;flex-direction:column;align-items:flex-start}
+.est .fxline{font-size:.85rem;color:#ffd36b;margin-top:4px;font-weight:700}
+.est .fxline:empty{display:none}
+</style>
+<script>
+/* ===== أسعار الصرف: قراءة لحظية عند فتح الصفحة، مع سعر محفوظ كبديل ===== */
+(function () {
+  "use strict";
+  var FALLBACK = { sar: 14.44, usd: 54.15, date: "2026-12-19", src: "open.er-api.com" };
+  var live = null, started = false, loading = true, lastTot = null, lastCalc = null;
+
+  var SOURCES = [
+    { name: "open.er-api.com", url: "https://open.er-api.com/v6/latest/EGP",
+      read: function (j) {
+        if (!j || j.result !== "success" || !j.rates || !j.rates.SAR || !j.rates.USD) throw new Error("shape");
+        return { sar: 1 / j.rates.SAR, usd: 1 / j.rates.USD, date: j.time_last_update_utc };
+      } },
+    { name: "currency-api/jsDelivr", url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/egp.json",
+      read: function (j) {
+        var r = j && (j.egp || j);
+        if (!r || !r.sar || !r.usd) throw new Error("shape");
+        return { sar: 1 / r.sar, usd: 1 / r.usd, date: j.date };
+      } },
+    { name: "currency-api/Cloudflare", url: "https://latest.currency-api.pages.dev/v1/currencies/egp.json",
+      read: function (j) {
+        var r = j && (j.egp || j);
+        if (!r || !r.sar || !r.usd) throw new Error("shape");
+        return { sar: 1 / r.sar, usd: 1 / r.usd, date: j.date };
+      } }
+  ];
+
+  var AR_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  var EN_M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function isEn() { return document.documentElement.lang === "en"; }
+  function cur() { return live || FALLBACK; }
+  function per() { return isEn() ? cur().usd : cur().sar; }
+
+  function getJSON(url, ms) {
+    return new Promise(function (res, rej) {
+      var done = false, ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { done = true; if (ctl) { try { ctl.abort(); } catch (e) {} } rej(new Error("timeout")); }, ms);
+      fetch(url, ctl ? { signal: ctl.signal, cache: "no-store" } : { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (done) return; clearTimeout(timer); res(j);
+      }, function (e) {
+        if (done) return; clearTimeout(timer); rej(e);
+      });
+    });
+  }
+
+  function valid(s, u) {
+    return s > 8 && s < 30 && u > 20 && u < 150 && (u / s) > 3.2 && (u / s) < 4.2;
+  }
+
+  function fetchOne(src, ms) {
+    return getJSON(src.url, ms).then(function (j) {
+      var d = src.read(j);
+      if (!valid(d.sar, d.usd)) throw new Error("implausible");
+      return { sar: d.sar, usd: d.usd, date: d.date, src: src.name, at: new Date() };
+    });
+  }
+
+  function raceSources(list) {
+    return new Promise(function (resolve) {
+      if (!list.length) { resolve(null); return; }
+      var done = false, pending = list.length;
+      list.forEach(function (src) {
+        fetchOne(src, 5000).then(function (r) {
+          if (!done) { done = true; resolve(r); }
+        }, function () {
+          if (--pending === 0 && !done) { done = true; resolve(null); }
+        });
+      });
+    });
+  }
+
+  function firstValid() {
+    return fetchOne(SOURCES[0], 3500).then(function (r) { return r; },
+      function () { return raceSources(SOURCES.slice(1)); });
+  }
+
+  function amount(egp) {
+    var p = per();
+    if (!(p > 0)) return "";
+    var v = egp / p;
+    return String(v >= 5 ? Math.round(v) : Math.round(v * 10) / 10);
+  }
+  function equiv(egp) { return isEn() ? "≈ $" + amount(egp) : "≈ " + amount(egp) + " ر.س"; }
+  function range(lo, hi) {
+    return isEn() ? "≈ $" + amount(lo) + "–$" + amount(hi) : "≈ " + amount(lo) + "–" + amount(hi) + " ر.س";
+  }
+  function rateNum(x) { return String(Math.round(x * 100) / 100); }
+  function parseDate(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtDate(d) {
+    if (!d) return "";
+    return isEn() ? d.getDate() + " " + EN_M[d.getMonth()] + " " + d.getFullYear()
+                  : d.getDate() + " " + AR_M[d.getMonth()] + " " + d.getFullYear();
+  }
+  function fmtTime(d) {
+    if (!d) return "";
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? (isEn() ? "AM" : "ص") : (isEn() ? "PM" : "م");
+    var h12 = h % 12; if (!h12) h12 = 12;
+    return h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap;
+  }
+
+  function paintNote() {
+    var el = document.getElementById("fxNote");
+    if (!el) return;
+    var c = cur(), d = parseDate(c.date), l1, l2 = [];
+    if (isEn()) {
+      l1 = "1 USD ≈ " + rateNum(c.usd) + " EGP";
+      if (live) {
+        if (d) l2.push("rate updated " + fmtDate(d));
+        l2.push("read " + fmtTime(live.at));
+        l2.push("source " + c.src);
+      } else if (loading) {
+        l2.push("reading the live rate now, showing the saved rate meanwhile");
+      } else {
+        l2.push("live rate unavailable right now, showing the saved rate");
+        if (d) l2.push("rate updated " + fmtDate(d));
+      }
+    } else {
+      l1 = "1 ريال سعودي ≈ " + rateNum(c.sar) + " ج.م";
+      if (live) {
+        if (d) l2.push("آخر تحديث للسعر " + fmtDate(d));
+        l2.push("اتقرأ " + fmtTime(live.at));
+        l2.push("المصدر " + c.src);
+      } else if (loading) {
+        l2.push("بنقرأ السعر اللحظي دلوقتي، والمعروض سعر محفوظ");
+      } else {
+        l2.push("السعر اللحظي مش متاح دلوقتي، والمعروض سعر محفوظ");
+        if (d) l2.push("آخر تحديث للسعر " + fmtDate(d));
+      }
+    }
+    el.textContent = l1 + "\n" + l2.join(" · ");
+  }
+
+  function paintPrices() {
+    var list = document.querySelectorAll("[data-egp], [data-egp-lo]");
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i], lo = el.getAttribute("data-egp-lo"), hi = el.getAttribute("data-egp-hi");
+      if (lo && hi) el.textContent = range(+lo, +hi);
+      else if (el.getAttribute("data-egp")) el.textContent = equiv(+el.getAttribute("data-egp"));
+    }
+  }
+
+  function paintTotal(id) {
+    var el = document.getElementById(id + "Fx");
+    if (!el) return;
+    var v = id === "tot" ? lastTot : lastCalc;
+    if (v === null || v === undefined) { el.textContent = ""; return; }
+    if (Object.prototype.toString.call(v) === "[object Array]") el.textContent = range(v[0], v[1]);
+    else el.textContent = equiv(v);
+  }
+
+  function render() { paintPrices(); paintTotal("tot"); paintTotal("c_tot"); paintNote(); }
+
+  function setTotal(id, v) { if (id === "tot") lastTot = v; else lastCalc = v; paintTotal(id); }
+
+  function summary() {
+    var c = cur();
+    return isEn() ? "1 USD = " + rateNum(c.usd) + " EGP" : "1 ر.س = " + rateNum(c.sar) + " ج.م";
+  }
+  function message(egp) {
+    return isEn() ? "≈ $" + amount(egp) + " (" + summary() + ")" : "≈ " + amount(egp) + " ر.س (" + summary() + ")";
+  }
+
+  window.FX = { render: render, setTotal: setTotal, equiv: equiv, summary: summary, message: message, live: function () { return live; } };
+
+  function boot() {
+    render();
+    var _s = window.setLang;
+    if (typeof _s === "function") window.setLang = function (l) { _s(l); render(); };
+    if (!started) {
+      started = true;
+      if (window.fetch) firstValid().then(function (r) { loading = false; if (r) live = r; render(); });
+      else loading = false;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="logo">م</span>مشوارك براحتك</div>
+    <div class="r"><button class="lang" id="lang" type="button" aria-label="Language">EN</button><a class="call" id="callLink" href="#">اتصل الآن</a></div>
+  </div>
+  <span class="eyebrow">القاهرة • بالحجز المسبق</span>
+  <h1>سائق خاص بالساعة في القاهرة، من غير ما تدوّر على عربية كل مرة</h1>
+  <p>احجز قبلها بيوم، والسائق يستناك في الميعاد. سيارة هيونداي إلنترا حديثة ومكيفة، وسعر معروف من قبل ما تتحرك.</p>
+  <div class="cta"><a class="btn pri" href="#book">احسب سعرك واحجز</a><a class="btn ghost" href="#why">ليه مشوارك براحتك</a></div>
+  <div class="tags"><span>واي فاي</span><span>شواحن سريعة</span><span>مياه ومعقمات</span><span>توصيل المطار</span></div>
+  <div class="stats"><div><b>20 كم</b><span>مشمولة في كل ساعة</span></div><div><b>12.5 ج.م</b><span>الكيلو الإضافي</span></div><div><b>300 ج.م</b><span>الساعة الإضافية</span></div></div>
+  <svg class="art" viewBox="0 0 512 300" aria-hidden="true"><g fill="#fff"><rect x="40" y="150" width="432" height="90" rx="45"/><path d="M130 150l50-80h170l60 80z"/><circle cx="150" cy="240" r="48"/><circle cx="362" cy="240" r="48"/></g></svg>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="card" id="book" aria-labelledby="bk">
+  <h2 id="bk">احسب سعرك واحجز</h2>
+  <p class="sub">اختار الباقة، وشوف التكلفة التقريبية، وبعدين ابعت الطلب على واتساب.</p>
+
+  <form id="f" novalidate>
+    <div class="pk" role="radiogroup" aria-label="الباقة">
+      <label><input type="radio" name="pk" value="3"><span class="box"><span><b>3 ساعات – مشاوير سريعة</b><small>بنوك، عيادات، مصالح • 60 كم</small></span><span class="pr">900 ج.م<small class="fx" data-egp="900"></small></span></span></label>
+      <label><input type="radio" name="pk" value="5" checked><span class="box"><span><b>5 ساعات – نصف يوم <span class="pop">الأكثر طلبًا</span></b><small>اجتماعات، تسوق، زيارات • 100 كم</small></span><span class="pr">1,400 ج.م<small class="fx" data-egp="1400"></small></span></span></label>
+      <label><input type="radio" name="pk" value="8"><span class="box"><span><b>8 ساعات – يوم كامل</b><small>شغل، ضيوف، تنقلات متعددة • 160 كم</small></span><span class="pr">2,000 ج.م<small class="fx" data-egp="2000"></small></span></span></label>
+      <label><input type="radio" name="pk" value="air"><span class="box"><span><b>مطار القاهرة الدولي</b><small>استقبال أو توصيل، والسعر حسب منطقتك</small></span><span class="pr"><bdi dir="ltr">500–1000</bdi> ج.م<small class="fx" data-egp-lo="500" data-egp-hi="1000"></small></span></span></label>
+    </div>
+    <p class="hint" id="fxNote"></p>
+
+    <div class="row two" id="extras">
+      <div class="f"><label class="l" for="km">المسافة المتوقعة (اختياري)</label>
+        <input id="km" type="number" inputmode="numeric" min="0" placeholder="مثلاً 90 كم">
+        <div class="hint">كل ساعة فيها 20 كم، والكيلو الزيادة بـ 12.5 ج.م.</div></div>
+      <div class="f"><label class="l" for="xh">ساعات إضافية متوقعة</label>
+        <input id="xh" type="number" inputmode="numeric" min="0" value="0">
+        <div class="hint">الساعة الإضافية بـ 300 ج.م.</div></div>
+    </div>
+
+    <div class="est" aria-live="polite">
+      <div class="t"><span>التكلفة التقريبية</span><span class="amt"><strong id="tot">1,400 ج.م</strong><span class="fx fxline" id="totFx"></span></span></div>
+      <ul id="det"></ul>
+    </div>
+
+    <div class="row two">
+      <div class="f"><label class="l" for="nm">الاسم</label><input id="nm" type="text" autocomplete="name"><div class="err" id="e_nm"></div></div>
+      <div class="f"><label class="l" for="ph">رقم الواتساب</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err" id="e_ph"></div></div>
+      <div class="f"><label class="l" for="dt">التاريخ</label><input id="dt" type="date"><div class="err" id="e_dt"></div></div>
+      <div class="f"><label class="l" for="tm">ساعة الالتقاء</label><input id="tm" type="time"><div class="err" id="e_tm"></div></div>
+    </div>
+    <div class="row">
+      <div class="f"><label class="l" for="pu">مكان الالتقاء</label><input id="pu" type="text" placeholder="الحي أو العنوان بالتفصيل"><div class="err" id="e_pu"></div></div>
+      <div class="f"><label class="l" for="ds">وجهتك (اختياري)</label><input id="ds" type="text" placeholder="المكان اللي رايحه"></div>
+    </div>
+    <div class="row two">
+      <div class="f"><label class="l" for="pa">عدد الركاب</label>
+        <select id="pa"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div class="f" id="flWrap" hidden><label class="l" for="fl">رقم الرحلة</label><input id="fl" type="text" placeholder="مثلاً MS 777"></div>
+    </div>
+    <div class="row"><div class="f"><label class="l" for="nt">ملاحظات (اختياري)</label><textarea id="nt" placeholder="شنط كتير، كرسي أطفال، مشاوير متعددة..."></textarea></div></div>
+
+    <button class="go" type="submit">ابعت طلب الحجز على واتساب</button>
+    <div class="ok" id="ok" role="status"><b>تم تجهيز طلبك.</b> لو واتساب ما فتحش تلقائيًا، <a id="okLink" href="#" target="_blank" rel="noopener">اضغط هنا</a>. الحجز بيتأكد بعد ردنا عليك. <button type="button" id="cp" style="font:inherit;font-weight:600;margin-top:8px;padding:6px 12px;border:1.5px solid var(--wa);border-radius:8px;background:#fff;cursor:pointer">نسخ الرسالة</button></div>
+  </form>
+</section>
+
+<section class="card" aria-labelledby="hw">
+  <h2 id="hw">إزاي بتحجز؟</h2>
+  <ol class="steps">
+    <li><i>1</i><b>اختار الباقة</b><span>وشوف السعر قبل ما تحجز.</span></li>
+    <li><i>2</i><b>ابعت الطلب</b><span>بياناتك بتوصلنا على واتساب.</span></li>
+    <li><i>3</i><b>السائق عندك</b><span>في المكان والميعاد اللي اتفقنا عليه.</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="why">
+  <h2 id="why">ليه مشوارك براحتك</h2>
+  <div class="grid c2" style="margin-top:12px">
+    <div><b>سعر واضح</b><span>الباقة بسعر ثابت وقواعد الزيادة مكتوبة قدامك.</span></div>
+    <div><b>التزام بالميعاد</b><span>الحجز المسبق معناه إن السائق جاهز قبل ميعادك.</span></div>
+    <div><b>سيارة مريحة</b><span>هيونداي إلنترا AD بتكييف قوي ومساحة للشنط.</span></div>
+    <div><b>سائق ليك طول اليوم</b><span>من غير طلب عربية جديدة مع كل مشوار.</span></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="faq">
+  <h2 id="faq">أسئلة شائعة</h2>
+  <details><summary>إزاي بتتحسب الكيلومترات؟</summary><p>كل ساعة في الباقة فيها 20 كم (3 ساعات = 60 كم، 5 = 100 كم، 8 = 160 كم). الكيلو الزيادة بـ 12.5 ج.م.</p></details>
+  <details><summary>لو المشوار خد وقت أكتر؟</summary><p>كل ساعة إضافية بـ 300 ج.م.</p></details>
+  <details><summary>سعر المطار بيتحدد إزاي؟</summary><p>من 500 لـ 1000 ج.م حسب منطقتك والمسافة. ابعت مكانك ونرد عليك بالسعر النهائي قبل التأكيد.</p></details>
+  <details><summary>الحجز بيتأكد إزاي؟</summary><p>بعد ما تبعت الطلب هنرد عليك على واتساب بتأكيد الموعد.</p></details>
+</section>
+
+<section class="card" id="calc" aria-labelledby="calcH">
+  <h2 id="calcH">حاسبة السعر</h2>
+  <p class="sub">اكتب ساعة البداية والنهاية، وعداد العربية في آخر المشوار، والسعر يظهر على طول.</p>
+
+  <div class="row two">
+    <div class="f">
+      <label class="l" for="c_from">ساعة البداية</label>
+      <input id="c_from" type="time" value="09:00">
+    </div>
+    <div class="f">
+      <label class="l" for="c_to">ساعة النهاية</label>
+      <input id="c_to" type="time" value="14:00">
+    </div>
+    <div class="f">
+      <label class="l" for="c_km">عداد العربية (كم)</label>
+      <input id="c_km" type="number" inputmode="numeric" min="0" placeholder="مثلاً 130">
+      <div class="hint">إجمالي الكيلومترات اللي اتمشتها في المشوار، مش الزيادة.</div>
+    </div>
+  </div>
+  <p class="hint" id="c_rule">أي جزء من الساعة بيتحسب ساعة كاملة. وكل ساعة محسوبة فيها 20 كم.</p>
+
+  <div class="est" aria-live="polite">
+    <div class="t"><span>الإجمالي التقديري</span><span class="amt"><strong id="c_tot">1,400 ج.م</strong><span class="fx fxline" id="c_totFx"></span></span></div>
+    <ul id="c_det"></ul>
+  </div>
+  <p class="hint" id="c_extra"></p>
+  <button type="button" class="go" id="c_copy">انسخ السعر</button>
+  <p class="hint" id="c_msg" hidden></p>
+  <p class="hint" id="c_air">المطار ليه حسابه لوحده: من 500 لـ 1000 ج.م حسب المنطقة، مش بالوقت والعداد.</p>
+  <p class="sub" style="margin:14px 0 0">لو السعر مناسب، <a href="#book" style="color:#b97d00;font-weight:800;text-decoration:underline">احجز من هنا</a>.</p>
+</section>
+
+</main>
+
+<footer>© مشوارك براحتك – خدمة سائق خاص بالحجز المسبق في القاهرة</footer>
+<a class="wa-fab" id="fab" href="#" target="_blank" rel="noopener">احجز عبر واتساب</a>
+
+<script>
+// ===== الإعدادات: عدّل الأرقام هنا فقط =====
+const CFG = {
+  whatsapp: "201091810410",   // رقمك بصيغة دولية بدون +
+  phone: "+201091810410",     // رقم الاتصال
+  kmPerHour: 20, extraKm: 12.5, extraHour: 300,
+  pk: { "3": {name: "باقة المشاوير السريعة (3 ساعات)", h: 3, p: 900},
+        "5": {name: "باقة نصف اليوم (5 ساعات)", h: 5, p: 1400},
+        "8": {name: "باقة اليوم الكامل (8 ساعات)", h: 8, p: 2000},
+        "air": {name: "توصيل/استقبال مطار القاهرة"} }
+};
+// true = على الموبايل يفتح تطبيق واتساب على طول | false = يعدي على صفحة واتساب الأول (أضمن لوصول الرسالة)
+const DIRECT = true;
+const $ = id => document.getElementById(id);
+// ===== اللغة =====
+let en = false;
+const EN = {
+"مشوارك براحتك":"Your Ride, Your Way","اتصل الآن":"Call now",
+"سائق خاص بالساعة في القاهرة، من غير ما تدوّر على عربية كل مرة":"A private driver by the hour in Cairo, without hailing a new car every time",
+"احجز قبلها بيوم، والسائق يستناك في الميعاد. سيارة هيونداي إلنترا حديثة ومكيفة، وسعر معروف من قبل ما تتحرك.":"Book a day ahead and your driver is ready on time. A modern air-conditioned Hyundai Elantra, with the price known before you go.",
+"واي فاي":"Wi-Fi","شواحن سريعة":"Fast chargers","مياه ومعقمات":"Water & sanitizer","توصيل المطار":"Airport transfers",
+"احسب سعرك واحجز":"Estimate your price and book",
+"القاهرة • بالحجز المسبق":"Cairo • Pre-booked","20 كم":"20 km","مشمولة في كل ساعة":"Included every hour","الكيلو الإضافي":"Per extra km","الساعة الإضافية":"Per extra hour",
+"إزاي بتحجز؟":"How do you book?","اختار الباقة":"Choose a package","وشوف السعر قبل ما تحجز.":"See the price before you book.","ابعت الطلب":"Send your request","بياناتك بتوصلنا على واتساب.":"Your details reach us on WhatsApp.","السائق عندك":"Your driver arrives","في المكان والميعاد اللي اتفقنا عليه.":"At the place and time we agreed.","اختار الباقة، وشوف التكلفة التقريبية، وبعدين ابعت الطلب على واتساب.":"Pick a package, see the estimated cost, then send your request on WhatsApp.",
+"3 ساعات – مشاوير سريعة":"3 hours – Quick errands","بنوك، عيادات، مصالح • 60 كم":"Banks, clinics, offices • 60 km",
+"5 ساعات – نصف يوم":"5 hours – Half day","الأكثر طلبًا":"Most popular","اجتماعات، تسوق، زيارات • 100 كم":"Meetings, shopping, visits • 100 km",
+"8 ساعات – يوم كامل":"8 hours – Full day","شغل، ضيوف، تنقلات متعددة • 160 كم":"Work, guests, multiple stops • 160 km",
+"مطار القاهرة الدولي":"Cairo International Airport","استقبال أو توصيل، والسعر حسب منطقتك":"Pick-up or drop-off, price depends on your area",
+"المسافة المتوقعة (اختياري)":"Expected distance (optional)","مثلاً 90 كم":"e.g. 90 km",
+"كل ساعة فيها 20 كم، والكيلو الزيادة بـ 12.5 ج.م.":"Each hour includes 20 km. Extra km cost 12.5 EGP.",
+"ساعات إضافية متوقعة":"Expected extra hours","الساعة الإضافية بـ 300 ج.م.":"Each extra hour is 300 EGP.",
+"التكلفة التقريبية":"Estimated cost","الاسم":"Name","رقم الواتساب":"WhatsApp number","التاريخ":"Date","ساعة الالتقاء":"Pick-up time",
+"مكان الالتقاء":"Pick-up location","الحي أو العنوان بالتفصيل":"District or full address","وجهتك (اختياري)":"Destination (optional)","المكان اللي رايحه":"Where you are going",
+"عدد الركاب":"Passengers","رقم الرحلة":"Flight number","ملاحظات (اختياري)":"Notes (optional)","شنط كتير، كرسي أطفال، مشاوير متعددة...":"Many bags, child seat, multiple stops...",
+"ابعت طلب الحجز على واتساب":"Send booking request on WhatsApp","تم تجهيز طلبك.":"Your request is ready.",
+"لو واتساب ما فتحش تلقائيًا،":"If WhatsApp did not open,","اضغط هنا":"tap here","نسخ الرسالة":"Copy message","تم النسخ":"Copied",". الحجز بيتأكد بعد ردنا عليك.":". The booking is confirmed once we reply.",
+"ليه مشوارك براحتك":"Why Your Ride, Your Way","سعر واضح":"Clear pricing","الباقة بسعر ثابت وقواعد الزيادة مكتوبة قدامك.":"A fixed package price, with extra-charge rules written upfront.",
+"التزام بالميعاد":"On time","الحجز المسبق معناه إن السائق جاهز قبل ميعادك.":"Booking ahead means your driver is ready before you are.",
+"سيارة مريحة":"Comfortable car","هيونداي إلنترا AD بتكييف قوي ومساحة للشنط.":"Hyundai Elantra AD with strong A/C and room for bags.",
+"سائق ليك طول اليوم":"A driver all day","من غير طلب عربية جديدة مع كل مشوار.":"No need to request a new car for every trip.",
+"أسئلة شائعة":"FAQ","إزاي بتتحسب الكيلومترات؟":"How are kilometers counted?",
+"كل ساعة في الباقة فيها 20 كم (3 ساعات = 60 كم، 5 = 100 كم، 8 = 160 كم). الكيلو الزيادة بـ 12.5 ج.م.":"Each hour includes 20 km (3 h = 60 km, 5 h = 100 km, 8 h = 160 km). Extra km cost 12.5 EGP.",
+"لو المشوار خد وقت أكتر؟":"What if the trip takes longer?","كل ساعة إضافية بـ 300 ج.م.":"Each extra hour is 300 EGP.",
+"سعر المطار بيتحدد إزاي؟":"How is the airport price set?","من 500 لـ 1000 ج.م حسب منطقتك والمسافة. ابعت مكانك ونرد عليك بالسعر النهائي قبل التأكيد.":"From 500 to 1000 EGP depending on your area and distance. Send your location and we reply with the final price before confirming.",
+"الحجز بيتأكد إزاي؟":"How is the booking confirmed?","بعد ما تبعت الطلب هنرد عليك على واتساب بتأكيد الموعد.":"After you send the request, we reply on WhatsApp to confirm the time.",
+"© مشوارك براحتك – خدمة سائق خاص بالحجز المسبق في القاهرة":"© Your Ride, Your Way – Pre-booked private driver service in Cairo","احجز عبر واتساب":"Book on WhatsApp",
+"السعر النهائي حسب منطقتك، نحدده معاك على واتساب":"Final price depends on your area; we confirm it on WhatsApp",
+"اكتب اسمك":"Enter your name","اكتب رقم موبايل مصري صحيح":"Enter a valid Egyptian mobile number","اختار تاريخ من النهارده":"Choose today or a later date","اختار الساعة":"Choose a time","اكتب مكان الالتقاء":"Enter the pick-up location"
+};
+const T = s => en ? (EN[s] || s) : s;
+const AR_TITLE = document.title, AR_DESC = document.querySelector('meta[name=description]').content;
+function setLang(l) {
+  en = l === "en";
+  document.documentElement.lang = l; document.documentElement.dir = en ? "ltr" : "rtl";
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const el = n.parentNode;
+    if (el.closest("script,style,#det,#tot,.err,#lang,.fx,#fxNote")) continue;
+    if (n._ar === undefined) { if (!/[\u0600-\u06FF]/.test(n.nodeValue)) continue; n._ar = n.nodeValue; }
+    const ar = n._ar.trim();
+    n.nodeValue = en ? n._ar.replace(ar, EN[ar] || ar.replace(/ج\.م/g, "EGP")) : n._ar;
+  }
+  document.querySelectorAll("[placeholder]").forEach(e => { e._p ??= e.placeholder; e.placeholder = en ? (EN[e._p] || e._p) : e._p; });
+  document.title = en ? "Your Ride, Your Way | Private Driver by the Hour in Cairo" : AR_TITLE;
+  document.querySelector('meta[name=description]').content = en ? "Book a private driver in Cairo by the hour: 3, 5 or 8-hour packages and Cairo airport transfers. Modern Hyundai Elantra, clear prices, WhatsApp confirmation." : AR_DESC;
+  $("lang").textContent = en ? "عربي" : "EN";
+  document.querySelectorAll(".err").forEach(e => e.textContent = "");
+  document.querySelectorAll("input.bad").forEach(e => e.classList.remove("bad"));
+  calc();
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+
+const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US") + (en ? " EGP" : " ج.م");
+const toEn = s => s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const sel = () => document.querySelector('input[name=pk]:checked').value;
+
+$("callLink").href = "tel:" + CFG.phone;
+$("fab").href = "https://wa.me/" + CFG.whatsapp;
+const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+$("dt").min = today;
+
+function calc() {
+  const k = sel(), air = k === "air", p = CFG.pk[k];
+  $("extras").hidden = air; $("flWrap").hidden = !air;
+  const det = $("det");
+  if (air) { $("tot").textContent = "500–1000" + (en ? " EGP" : " ج.م"); if (window.FX) FX.setTotal("tot", [500, 1000]); det.innerHTML = "<li><span>" + T("السعر النهائي حسب منطقتك، نحدده معاك على واتساب") + "</span></li>"; return null; }
+  const incl = p.h * CFG.kmPerHour;
+  const km = parseFloat(toEn($("km").value)) || 0;
+  const xh = Math.max(0, parseInt(toEn($("xh").value)) || 0);
+  const exKm = Math.max(0, km - incl - xh * CFG.kmPerHour);
+  const cKm = exKm * CFG.extraKm, cH = xh * CFG.extraHour, total = p.p + cKm + cH;
+  $("tot").textContent = money(total);
+  if (window.FX) FX.setTotal("tot", total);
+  det.innerHTML = `<li><span>${en ? "Package (" + incl + " km)" : "الباقة (" + incl + " كم)"}</span><span>${money(p.p)}</span></li>` +
+    (xh ? `<li><span>${en ? xh + " extra hour(s)" : xh + " ساعة إضافية"}</span><span>${money(cH)}</span></li>` : "") +
+    (exKm ? `<li><span>${en ? exKm + " extra km" : exKm + " كم زيادة"}</span><span>${money(cKm)}</span></li>` : "");
+  return {total, exKm, xh};
+}
+document.querySelectorAll("input[name=pk],#km,#xh").forEach(e => e.addEventListener("input", calc));
+calc();
+
+// الاسم حرفين أو أكتر، ورسالة الخطأ بتختفي أول ما العميل يكتب
+function check() {
+  let ok = true;
+  const rule = (id, bad, msg) => { $(id).classList.toggle("bad", bad); $("e_" + id).textContent = bad ? T(msg) : ""; if (bad) ok = false; };
+  rule("nm", $("nm").value.trim().length < 2, "اكتب اسمك");
+  const ph = toEn($("ph").value).replace(/[\s\-]/g, "");
+  rule("ph", !/^(01[0125]\d{8}|\+?201[0125]\d{8})$/.test(ph), "اكتب رقم موبايل مصري صحيح");
+  rule("dt", !$("dt").value || $("dt").value < today, "اختار تاريخ من النهارده");
+  rule("tm", !$("tm").value, "اختار الساعة");
+  rule("pu", $("pu").value.trim().length < 3, "اكتب مكان الالتقاء");
+  return ok;
+}
+["nm", "ph", "dt", "tm", "pu"].forEach(id => {
+  const clr = () => { $(id).classList.remove("bad"); $("e_" + id).textContent = ""; };
+  $(id).addEventListener("input", clr); $(id).addEventListener("change", clr);
+});
+
+// بيتبدّل بنسخة Firebase في آخر الصفحة (window.saveBooking)
+async function saveBooking(data) { /* Firebase */ }
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!check()) { document.querySelector(".bad")?.focus(); return; }
+  const k = sel(), p = CFG.pk[k], c = calc();
+  const data = { package: k, name: $("nm").value.trim(), phone: toEn($("ph").value).trim(), date: $("dt").value, time: $("tm").value,
+    pickup: $("pu").value.trim(), dest: $("ds").value.trim(), pax: $("pa").value, flight: $("fl").value.trim(), notes: $("nt").value.trim(),
+    estimate: c ? c.total : null, createdAt: new Date().toISOString() };
+  const L = ["طلب حجز جديد – مشوارك براحتك", "الباقة: " + p.name, "الاسم: " + data.name, "الواتساب: " + data.phone,
+    "التاريخ: " + data.date + " الساعة " + data.time, "مكان الالتقاء: " + data.pickup];
+  if (data.dest) L.push("الوجهة: " + data.dest);
+  L.push("عدد الركاب: " + data.pax);
+  if (k === "air" && data.flight) L.push("رقم الرحلة: " + data.flight);
+  if (c) L.push("التكلفة التقريبية: " + money(c.total));
+  if (c && window.FX) L.push("المعادل وقت الحجز: " + FX.message(c.total));
+  if (data.notes) L.push("ملاحظات: " + data.notes);
+  if (en) L.push("لغة العميل: إنجليزي");
+  const msg = L.join("\n"); window._msg = msg;
+  try { navigator.clipboard.writeText(msg).catch(() => {}); } catch (e) {}   // نسخة احتياطية للرسالة جوه الضغطة نفسها
+  const url = "https://api.whatsapp.com/send?phone=" + CFG.whatsapp + "&text=" + encodeURIComponent(msg);
+  $("okLink").href = url; $("ok").classList.add("show");
+  try { await Promise.race([saveBooking(data), new Promise(r => setTimeout(r, 2500))]); } catch (e) { console.error(e); }
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (DIRECT && mobile) {
+    location.href = "whatsapp://send/?phone=" + CFG.whatsapp + "&text=" + encodeURIComponent(msg) + "&type=phone_number&app_absent=0";
+    return;
+  }
+  if (!mobile && window.open(url, "_blank")) return;
+  location.href = url;
+});
+$("cp").addEventListener("click", async () => { try { await navigator.clipboard.writeText(window._msg || ""); $("cp").textContent = T("تم النسخ"); } catch (e) {} });
+$("lang").addEventListener("click", () => setLang(en ? "ar" : "en"));
+try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch (e) {}
+</script>
+<script>
+/* ===== حاسبة السعر: ساعة البداية والنهاية + عداد العربية (بتستخدم نفس أرقام CFG) ===== */
+Object.assign(EN, {
+  "حاسبة السعر": "Price calculator",
+  "اكتب ساعة البداية والنهاية، وعداد العربية في آخر المشوار، والسعر يظهر على طول.": "Enter the start and end time and the car's odometer at the end of the trip, and the price appears right away.",
+  "ساعة البداية": "Start time",
+  "ساعة النهاية": "End time",
+  "عداد العربية (كم)": "Odometer (km)",
+  "إجمالي الكيلومترات اللي اتمشتها في المشوار، مش الزيادة.": "The total kilometres driven on the trip, not the extra ones.",
+  "أي جزء من الساعة بيتحسب ساعة كاملة. وكل ساعة محسوبة فيها 20 كم.": "Any part of an hour counts as a full hour. Each billed hour includes 20 km.",
+  "الإجمالي التقديري": "Estimated total",
+  "المطار ليه حسابه لوحده: من 500 لـ 1000 ج.م حسب المنطقة، مش بالوقت والعداد.": "Airport trips are priced separately: 500 to 1,000 EGP depending on your area, not by time and odometer.",
+  "انسخ السعر": "Copy the price",
+  "لو السعر مناسب،": "Happy with the price?",
+  "احجز من هنا": "Book here",
+  "تم نسخ السعر، تقدر تبعته للعميل على واتساب.": "Price copied. You can send it to the customer on WhatsApp.",
+  "النسخ مش متاح في المتصفح ده. حدد السعر وانسخه.": "Copying is blocked in this browser. Select the price and copy it."
+});
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ORDER = ["3", "5", "8"];
+  var PK = {
+    "3": { h: 3, p: 900, en: "3-hour package" },
+    "5": { h: 5, p: 1400, en: "5-hour package" },
+    "8": { h: 8, p: 2000, en: "8-hour package" }
+  };
+  var KPH = CFG.kmPerHour, XKM = CFG.extraKm, XH = CFG.extraHour;
+  var last = null;
+
+  function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString("en-US"); }
+  function money(n) { return fmt(n) + (en ? " EGP" : " ج.م"); }
+  function num(v) { var s = toEn(String(v || "")).replace(/[^0-9.]/g, ""); var n = parseFloat(s); return isFinite(n) ? n : 0; }
+  function mins(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(v || "")); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function clock(t) { return (t < 10 ? "0" : "") + t + ":00"; }
+  function arH(n) {
+    if (n === 1) return "ساعة";
+    if (n === 2) return "ساعتين";
+    return n <= 10 ? n + " ساعات" : n + " ساعة";
+  }
+  function arM(n) {
+    if (n === 1) return "دقيقة";
+    if (n === 2) return "دقيقتين";
+    return n <= 10 ? n + " دقايق" : n + " دقيقة";
+  }
+  function dur(m) {
+    var h = Math.floor(m / 60), r = m % 60;
+    if (en) return h + " h" + (r ? " " + r + " min" : "");
+    return arH(h) + (r ? " و" + arM(r) : "");
+  }
+  function extraLabel(n) {
+    if (en) return n + " extra hour(s)";
+    if (n === 1) return "ساعة زيادة";
+    if (n === 2) return "ساعتين زيادة";
+    return n <= 10 ? n + " ساعات زيادة" : n + " ساعة زيادة";
+  }
+
+  // نفس قاعدة الموقع: أكبر باقة بتغطي الساعات، وكل ساعة فوقها بـ 300 ج.م، وأقل مدة 3 ساعات
+  function ladder(hours) {
+    var p = PK["3"];
+    for (var i = 0; i < ORDER.length; i++) { if (PK[ORDER[i]].h <= hours) p = PK[ORDER[i]]; }
+    return { pkg: p, extra: Math.max(0, hours - p.h) };
+  }
+
+  function row(label, value) { return "<li><span>" + label + "</span><span>" + value + "</span></li>"; }
+
+  function calc() {
+    var from = $("c_from").value, to = $("c_to").value;
+    var a = mins(from), b = mins(to);
+    var km = Math.max(0, num($("c_km").value));
+    $("c_extra").textContent = "";
+    $("c_extra").className = "hint";
+    $("c_extra").hidden = true;
+
+    if (a === null || b === null) {
+      $("c_tot").textContent = en ? "—" : "—";
+      if (window.FX) FX.setTotal("c_tot", null);
+      $("c_det").innerHTML = "";
+      $("c_extra").textContent = en ? "Enter the start and end time." : "اكتب ساعة البداية والنهاية.";
+      $("c_extra").className = "err";
+      $("c_extra").hidden = false;
+      last = null;
+      return null;
+    }
+    var m = b - a;
+    if (m <= 0) {
+      $("c_tot").textContent = "—";
+      if (window.FX) FX.setTotal("c_tot", null);
+      $("c_det").innerHTML = "";
+      $("c_extra").textContent = en ? "The end time must be after the start time." : "وقت النهاية لازم يكون بعد وقت البداية.";
+      $("c_extra").className = "err";
+      $("c_extra").hidden = false;
+      last = null;
+      return null;
+    }
+
+    // أي جزء من الساعة = ساعة كاملة
+    var hours = Math.max(3, Math.ceil(m / 60));
+    var fit = ladder(hours);
+    var pkg = fit.pkg, extra = fit.extra;
+    var incl = hours * KPH;
+    var exKm = Math.max(0, Math.round((km - incl) * 100) / 100);
+    var cH = extra * XH, cKm = exKm * XKM, total = pkg.p + cH + cKm;
+
+    $("c_tot").textContent = money(total);
+    if (window.FX) FX.setTotal("c_tot", total);
+    var L = [];
+    L.push(row(en ? "Duration" : "المدة", en ? from + " to " + to + " · " + hours + " h" : "من " + from + " لـ " + to + " · " + arH(hours)));
+    L.push(row((en ? "Package " : "باقة ") + pkg.h + (en ? " hours" : " ساعات"), money(pkg.p)));
+    if (extra) L.push(row(extraLabel(extra), money(cH)));
+    L.push(row(en ? "Included distance" : "مسافة مشمولة", incl + (en ? " km" : " كم")));
+    if (exKm) L.push(row(fmt(exKm) + (en ? " extra km" : " كم زيادة"), money(cKm)));
+    $("c_det").innerHTML = L.join("");
+
+    var rawH = Math.ceil(m / 60);
+    if (rawH < 3) {
+      $("c_extra").textContent = en
+        ? "The trip is " + dur(m) + ". 3 hours is the minimum, so the price is for 3 hours."
+        : "المشوار " + dur(m) + ". أقل مدة 3 ساعات، فالحساب على 3 ساعات.";
+      $("c_extra").hidden = false;
+    } else if (m % 60) {
+      $("c_extra").textContent = en
+        ? "The trip is " + dur(m) + ", counted as " + hours + " hours: any part of an hour counts as a full hour."
+        : "المشوار " + dur(m) + "، واتحسب " + arH(hours) + ": أي جزء من الساعة بيتحسب ساعة كاملة.";
+      $("c_extra").hidden = false;
+    }
+
+    last = { from: from, to: to, m: m, hours: hours, pkg: pkg, extra: extra, incl: incl, km: km, exKm: exKm, total: total };
+    return last;
+  }
+
+  function copyText(q) {
+    if (!q) return "";
+    var L = [];
+    L.push(en ? "Your Ride, Your Way – price estimate" : "مشوارك براحتك – تقدير سعر");
+    L.push(en ? "From " + q.from + " to " + q.to + " (" + q.hours + " hours billed)" : "من " + q.from + " لـ " + q.to + " (" + arH(q.hours) + " محسوبة)");
+    L.push(en
+      ? "Package: " + q.pkg.h + " hours" + (q.extra ? " + " + q.extra + " extra hour(s)" : "")
+      : "الباقة: " + arH(q.pkg.h) + (q.extra ? " + " + extraLabel(q.extra) : ""));
+    L.push(en ? "Included: " + q.incl + " km" : "المشمول: " + q.incl + " كم");
+    if (q.km) L.push(en
+      ? "Odometer: " + fmt(q.km) + " km" + (q.exKm ? " (" + fmt(q.exKm) + " extra km)" : "")
+      : "العداد: " + fmt(q.km) + " كم" + (q.exKm ? " (" + fmt(q.exKm) + " كم زيادة)" : ""));
+    L.push(en ? "Estimated total: " + money(q.total) : "الإجمالي التقديري: " + money(q.total));
+    if (window.FX) L.push(en ? "Equivalent at the current rate: " + FX.message(q.total) : "المعادل بسعر الصرف الحالي: " + FX.message(q.total));
+    return L.join("\n");
+  }
+
+  var msg = $("c_msg");
+  function say(text, ok) {
+    msg.hidden = false;
+    msg.textContent = text;
+    msg.style.color = ok ? "#1a7e4c" : "#b3261e";
+  }
+
+  $("c_copy").addEventListener("click", function () {
+    var q = calc();
+    if (!q) {
+      say(en ? "Fix the times first, then copy." : "ظبط ساعات المشوار الأول وبعدين انسخ.", false);
+      return;
+    }
+    var okMsg = en ? "Price copied. You can send it to the customer on WhatsApp." : "تم نسخ السعر، تقدر تبعته للعميل على واتساب.";
+    var badMsg = en ? "Copying is blocked in this browser. Select the price and copy it." : "النسخ مش متاح في المتصفح ده. حدد السعر وانسخه.";
+    try {
+      navigator.clipboard.writeText(copyText(q)).then(function () { say(okMsg, true); }, function () { say(badMsg, false); });
+    } catch (e) { say(badMsg, false); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#c_from,#c_to,#c_km"), function (e) {
+    e.addEventListener("input", calc);
+    e.addEventListener("change", calc);
+  });
+
+  var _setLang = setLang;
+  setLang = function (l) {
+    _setLang(l);
+    msg.hidden = true;
+    calc();
+  };
+
+  if (en) setLang("en");
+  calc();
+})();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore, collection, addDoc, serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db = getFirestore(initializeApp({apiKey:"AIzaSyAjJoCfOGYhnIbxGfChEJi2UPNOIBxyX-o",authDomain:"mashwarak-415e6.firebaseapp.com",projectId:"mashwarak-415e6",storageBucket:"mashwarak-415e6.firebasestorage.app",messagingSenderId:"459217746396",appId:"1:459217746396:web:94596ae1266ffcbb3b7719"}));
+window.saveBooking = d => addDoc(collection(db, "bookings"), {
+  package: d.package, name: d.name, phone: d.phone, date: d.date, time: d.time, pickup: d.pickup, dest: d.dest,
+  pax: d.pax, flight: d.flight, notes: d.notes, estimate: d.estimate, status: "new",
+  lang: document.documentElement.lang, createdAt: serverTimestamp()
+});
+</script>
+</body>
+</html>
