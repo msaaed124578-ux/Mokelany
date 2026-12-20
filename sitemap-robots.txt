@@ -1,16 +1,1 @@
-=== FILE 1: sitemap.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://msaaed124578-ux.github.io/Mokelany/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
 
-=== FILE 2: robots.txt ===
-User-agent: *
-Allow: /
-
-Sitemap: https://msaaed124578-ux.github.io/Mokelany/sitemap.xml
