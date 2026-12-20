@@ -428,6 +428,21 @@ footer{background:#0f1b33;color:#aab3c8;padding:26px 18px 96px;margin-top:10px}
   </div>
 </section>
 
+<style>
+.gal-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:520px){.gal-grid{grid-template-columns:1fr 1fr}}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#0f1b33}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:28px 12px 9px;background:linear-gradient(to top,rgba(9,16,31,.88),transparent);color:#fff;font-size:.85rem;font-weight:600}
+</style>
+<section class="card gal" aria-labelledby="galH">
+<h2 id="galH">العربية اللي هتركبها</h2>
+<p class="sub">هيونداي إلنترا AD 2020، مكيفة، 4 كراسي، وشنطة واسعة للشنط.</p>
+<div class="gal-grid">
+<figure><img src="elantra-exterior-clean.jpg" width="1072" height="1072" alt="هيونداي إلنترا 2020 من بره" loading="lazy" decoding="async"><figcaption>من بره</figcaption></figure>
+<figure><img src="elantra-interior-driver-bd4303aa.jpg" width="1080" height="1080" alt="من جوه: الدركسيون والتابلوه والكنب" loading="lazy" decoding="async"><figcaption>من جوه</figcaption></figure>
+</div>
+</section>
 <section class="card" aria-labelledby="faq">
   <h2 id="faq">أسئلة شائعة</h2>
   <details><summary>إزاي بتتحسب الكيلومترات؟</summary><p>كل ساعة في الباقة فيها 20 كم (3 ساعات = 60 كم، 5 = 100 كم، 8 = 160 كم). الكيلو الزيادة بـ 12.5 ج.م.</p></details>
@@ -896,3 +911,4 @@ window.saveBooking = d => addDoc(collection(db, "bookings"), {
 </script>
 </body>
 </html>
+
