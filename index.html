@@ -238,6 +238,19 @@ footer a{color:var(--gold2);font-weight:800}
             <input id="time" type="time" required>
           </div>
         </div>
+        <div id="daysWrap">
+          <label for="days">عدد أيام الحجز</label>
+          <select id="days">
+            <option value="1" selected>يوم واحد</option>
+            <option value="2">يومين</option>
+            <option value="3">3 أيام</option>
+            <option value="4">4 أيام</option>
+            <option value="5">5 أيام</option>
+            <option value="6">6 أيام</option>
+            <option value="7">أسبوع (7 أيام)</option>
+          </select>
+          <p class="note" style="margin-top:6px">نفس الباقة كل يوم، والسعر التقديري بيتحسب على عدد الأيام.</p>
+        </div>
         <label for="pickup">مكان الركوب *</label>
         <input id="pickup" type="text" placeholder="المنطقة والعنوان بالتفصيل">
         <label for="destination">الوجهة (اختياري)</label>
@@ -338,6 +351,7 @@ if (typeof document !== "undefined") {
     var airport = $("service").value === "airport";
     $("packageFields").hidden = airport;
     $("flightWrap").hidden = !airport;
+    $("daysWrap").hidden = airport;
     $("airportNote").hidden = !airport;
     if (airport) {
       $("total").textContent = "500–1,000 ج.م";
@@ -346,16 +360,18 @@ if (typeof document !== "undefined") {
       return null;
     }
     var r = calcPrice(parseFloat($("hours").value), parseFloat($("km").value));
-    $("total").textContent = fmt(r.total) + " ج.م";
+    var days = parseInt($("days").value, 10) || 1;
+    $("total").textContent = fmt(r.total * days) + " ج.م";
     var parts = ["باقة " + r.base.hours + " ساعات (" + r.base.km + " كم) بـ" + fmt(r.base.price) + " ج.م"];
     if (r.extraHours) parts.push(r.extraHours + " ساعة إضافية بـ" + fmt(r.extraHours * EXTRA_HOUR) + " ج.م");
     if (r.extraKm) parts.push(r.extraKm + " كم زيادة بـ" + fmt(r.extraKm * EXTRA_KM) + " ج.م");
+    if (days > 1) parts.push("× " + days + " أيام");
     $("detail").textContent = parts.join(" + ");
     $("saved").textContent = r.saved > 0 ? "وفّرنا عليك " + fmt(r.saved) + " ج.م باختيار الباقة الأرخص ليك." : "";
     return r;
   }
 
-  ["service", "hours", "km"].forEach(function (id) {
+  ["service", "hours", "km", "days"].forEach(function (id) {
     $(id).addEventListener("input", updateEstimate);
     $(id).addEventListener("change", updateEstimate);
   });
@@ -405,13 +421,26 @@ if (typeof document !== "undefined") {
       if (r.extraHours) lines.push("ساعات إضافية: " + r.extraHours + " ساعة بـ" + fmt(r.extraHours * EXTRA_HOUR) + " ج.م");
       lines.push("الكيلومترات المتوقعة: " + $("km").value + " كم");
       if (r.extraKm) lines.push("كيلومترات زيادة: " + r.extraKm + " كم بـ" + fmt(r.extraKm * EXTRA_KM) + " ج.م");
-      lines.push("السعر التقديري الإجمالي: " + fmt(r.total) + " ج.م");
+      var days = parseInt($("days").value, 10) || 1;
+      if (days > 1) {
+        lines.push("عدد أيام الحجز: " + days + " أيام (نفس الباقة كل يوم)");
+        lines.push("سعر اليوم الواحد: " + fmt(r.total) + " ج.م");
+      }
+      lines.push("السعر التقديري الإجمالي: " + fmt(r.total * days) + " ج.م");
     } else {
       lines.push("نوع المشوار: مطار القاهرة (توصيل / استقبال)");
       lines.push("السعر التقديري: 500–1,000 ج.م حسب المنطقة");
       if ($("flight").value.trim()) lines.push("رقم الرحلة: " + $("flight").value.trim());
     }
-    lines.push("التاريخ: " + $("date").value);
+    var daysCount = airport ? 1 : (parseInt($("days").value, 10) || 1);
+    if (daysCount > 1 && $("date").value) {
+      var endDate = new Date($("date").value + "T00:00:00");
+      endDate.setDate(endDate.getDate() + daysCount - 1);
+      var endStr = endDate.getFullYear() + "-" + String(endDate.getMonth() + 1).padStart(2, "0") + "-" + String(endDate.getDate()).padStart(2, "0");
+      lines.push("التاريخ: من " + $("date").value + " إلى " + endStr);
+    } else {
+      lines.push("التاريخ: " + $("date").value);
+    }
     lines.push("ميعاد التحرك: " + $("time").value);
     lines.push("مكان الركوب: " + $("pickup").value.trim());
     if ($("destination").value.trim()) lines.push("الوجهة: " + $("destination").value.trim());
