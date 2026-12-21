@@ -43,11 +43,11 @@ header{position:sticky;top:0;z-index:60;background:rgba(7,9,15,.82);backdrop-fil
 .btn-outline{background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:9px 22px;font-size:15px}
 .btn-outline:hover{background:rgba(212,175,55,.12)}
 .btn-green{background:linear-gradient(120deg,#064e3b 0%,#0a7a5c 45%,#12a878 75%,#1fbf8a 100%);color:#fff;width:100%;border:1px solid rgba(212,175,55,.65);box-shadow:0 10px 30px rgba(16,160,115,.35),inset 0 1px 0 rgba(255,255,255,.25);letter-spacing:.2px}
-.hero{position:relative;padding:38px 0 42px;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(212,175,55,.20),transparent 60%),radial-gradient(700px 420px at 5% 110%,rgba(64,90,160,.22),transparent 60%),linear-gradient(165deg,#0b0f1c,#07090f 65%)}
+.hero{position:relative;padding:38px 0 42px;overflow:hidden;background:radial-gradient(640px 340px at 100% -25%,rgba(212,175,55,.10),transparent 60%),radial-gradient(700px 420px at 5% 110%,rgba(64,90,160,.22),transparent 60%),linear-gradient(165deg,#0b0f1c,#07090f 65%)}
 .hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(212,175,55,.08);color:var(--gold2);border-radius:999px;padding:5px 18px;font-size:14px;font-weight:700;margin-bottom:22px;letter-spacing:.4px}
 .eyebrow::before,.eyebrow::after{content:"◆";font-size:8px;color:var(--gold)}
-.hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.35;font-weight:900;max-width:860px}
+.hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.35;text-shadow:0 2px 18px rgba(0,0,0,.65);font-weight:900;max-width:860px}
 .hero p.sub{margin:14px 0 6px;font-size:17px;color:#cfd7e4;max-width:740px}
 .areas{font-weight:800;margin:8px 0 20px;font-size:16px;color:var(--gold2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
@@ -63,9 +63,12 @@ section.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .kicker{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:13px;margin-bottom:6px}
 h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;margin-bottom:8px}
 .lead{color:var(--muted);margin-bottom:18px;font-size:16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 12px;margin-top:16px}
 .card{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:18px 16px;position:relative;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-5px);border-color:var(--line)}
+.card{cursor:pointer}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card .pick{margin-top:10px;font-size:13px;font-weight:800;color:var(--gold2)}
 .card.pop{border:1px solid var(--gold);background:linear-gradient(170deg,rgba(212,175,55,.14),rgba(212,175,55,.03));box-shadow:0 18px 44px rgba(212,175,55,.14)}
 .badge{position:absolute;top:-14px;inset-inline-start:22px;background:var(--gold-grad);color:#1a1405;font-size:13px;font-weight:900;border-radius:999px;padding:3px 16px;white-space:nowrap;box-shadow:0 6px 18px rgba(212,175,55,.4)}
 .card h3{font-size:18px;margin-bottom:4px}
@@ -144,26 +147,30 @@ footer a{color:var(--gold2);font-weight:800}
     <h2>أسعار واضحة، <span class="gold-text">من غير مفاجآت</span></h2>
     <p class="lead">اختار الباقة، وشوف التكلفة التقريبية، وبعدين ابعت الطلب على واتساب.</p>
     <div class="cards">
-      <div class="card">
+      <div class="card" role="button" tabindex="0" data-pick-hours="3" data-pick-km="60" aria-label="اختيار باقة 3 ساعات والانتقال للحجز">
         <h3>3 ساعات</h3>
         <p class="km">تشمل 60 كم</p>
         <p class="price gold-text">900 <small>ج.م</small></p>
+        <p class="pick">اضغط للحجز ←</p>
       </div>
-      <div class="card pop">
+      <div class="card pop" role="button" tabindex="0" data-pick-hours="5" data-pick-km="100" aria-label="اختيار باقة 5 ساعات والانتقال للحجز">
         <span class="badge">الأكثر طلبًا</span>
         <h3>5 ساعات</h3>
         <p class="km">تشمل 100 كم</p>
         <p class="price gold-text">1,400 <small>ج.م</small></p>
+        <p class="pick">اضغط للحجز ←</p>
       </div>
-      <div class="card">
+      <div class="card" role="button" tabindex="0" data-pick-hours="8" data-pick-km="160" aria-label="اختيار باقة 8 ساعات والانتقال للحجز">
         <h3>8 ساعات — يوم كامل</h3>
         <p class="km">تشمل 160 كم</p>
         <p class="price gold-text">2,000 <small>ج.م</small></p>
+        <p class="pick">اضغط للحجز ←</p>
       </div>
-      <div class="card">
+      <div class="card" role="button" tabindex="0" data-pick-airport="1" aria-label="اختيار توصيل أو استقبال المطار والانتقال للحجز">
         <h3>مطار القاهرة</h3>
         <p class="km">توصيل أو استقبال حسب منطقتك</p>
         <p class="price gold-text">500–1,000 <small>ج.م</small></p>
+        <p class="pick">اضغط للحجز ←</p>
       </div>
     </div>
     <p class="note">كل ساعة في الباقة فيها 20 كم. الكيلو الزيادة بـ12.5 ج.م، وكل ساعة إضافية بـ300 ج.م وبتضيف 20 كم لرصيدك. أي جزء من الساعة بيتحسب ساعة كاملة.</p>
@@ -207,8 +214,16 @@ footer a{color:var(--gold2);font-weight:800}
 
       <form class="panel" id="bookingForm" novalidate>
         <h3>طلب الحجز</h3>
-        <label for="name">الاسم</label>
-        <input id="name" type="text" autocomplete="name" placeholder="اسمك">
+        <div class="row2">
+          <div>
+            <label for="name">الاسم *</label>
+            <input id="name" type="text" autocomplete="name" placeholder="اسمك" required>
+          </div>
+          <div>
+            <label for="phone">رقم التليفون (واتساب) *</label>
+            <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+          </div>
+        </div>
         <div class="row2">
           <div>
             <label for="date">التاريخ *</label>
@@ -338,9 +353,30 @@ if (typeof document !== "undefined") {
   });
   updateEstimate();
 
+  // الضغط على أي باقة: يختارها في الحاسبة وينزل لقسم الحجز تلقائيًا
+  document.querySelectorAll(".card[data-pick-hours], .card[data-pick-airport]").forEach(function (card) {
+    function pick() {
+      if (card.dataset.pickAirport) {
+        $("service").value = "airport";
+      } else {
+        $("service").value = "package";
+        $("hours").value = card.dataset.pickHours;
+        $("km").value = card.dataset.pickKm;
+      }
+      updateEstimate();
+      document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    card.addEventListener("click", pick);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+    });
+  });
+
   $("bookingForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var missing = [];
+    if (!$("name").value.trim()) missing.push("الاسم");
+    if (!$("phone").value.trim()) missing.push("رقم التليفون");
     if (!$("date").value) missing.push("التاريخ");
     if (!$("time").value) missing.push("ميعاد التحرك");
     if (!$("pickup").value.trim()) missing.push("مكان الركوب");
@@ -350,22 +386,29 @@ if (typeof document !== "undefined") {
     }
     $("formError").textContent = "";
     var airport = $("service").value === "airport";
-    var lines = ["عايز أحجز مشوار مع مشوارك براحتك", ""];
-    if ($("name").value.trim()) lines.push("الاسم: " + $("name").value.trim());
-    lines.push("نوع المشوار: " + (airport ? "مطار القاهرة" : "باقة بالساعة"));
+    var lines = ["طلب حجز جديد — مشوارك براحتك", "——————————"];
+    lines.push("الاسم: " + $("name").value.trim());
+    lines.push("رقم التليفون: " + $("phone").value.trim());
     if (!airport) {
       var r = calcPrice(parseFloat($("hours").value), parseFloat($("km").value));
-      lines.push("الساعات: " + $("hours").value + " — الكيلومترات المتوقعة: " + $("km").value + " كم");
-      lines.push("السعر التقديري: " + fmt(r.total) + " ج.م");
+      lines.push("نوع المشوار: باقة بالساعة");
+      lines.push("الباقة المختارة: " + r.base.hours + " ساعات (تشمل " + r.base.km + " كم) بـ" + fmt(r.base.price) + " ج.م");
+      lines.push("عدد الساعات المطلوبة: " + $("hours").value + " ساعة");
+      if (r.extraHours) lines.push("ساعات إضافية: " + r.extraHours + " ساعة بـ" + fmt(r.extraHours * EXTRA_HOUR) + " ج.م");
+      lines.push("الكيلومترات المتوقعة: " + $("km").value + " كم");
+      if (r.extraKm) lines.push("كيلومترات زيادة: " + r.extraKm + " كم بـ" + fmt(r.extraKm * EXTRA_KM) + " ج.م");
+      lines.push("السعر التقديري الإجمالي: " + fmt(r.total) + " ج.م");
     } else {
+      lines.push("نوع المشوار: مطار القاهرة (توصيل / استقبال)");
       lines.push("السعر التقديري: 500–1,000 ج.م حسب المنطقة");
       if ($("flight").value.trim()) lines.push("رقم الرحلة: " + $("flight").value.trim());
     }
-    lines.push("التاريخ: " + $("date").value + " — ميعاد التحرك: " + $("time").value);
+    lines.push("التاريخ: " + $("date").value);
+    lines.push("ميعاد التحرك: " + $("time").value);
     lines.push("مكان الركوب: " + $("pickup").value.trim());
     if ($("destination").value.trim()) lines.push("الوجهة: " + $("destination").value.trim());
     lines.push("عدد الركاب: " + $("passengers").value);
-    if ($("notes").value.trim()) lines.push("ملاحظات: " + $("notes").value.trim());
+    if ($("notes").value.trim()) lines.push("ملاحظات العميل: " + $("notes").value.trim());
     window.open("https://wa.me/201091810410?text=" + encodeURIComponent(lines.join("\n")), "_blank");
   });
 }
