@@ -35,6 +35,8 @@ header{position:sticky;top:0;z-index:60;background:rgba(7,9,15,.82);backdrop-fil
 .logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--muted);font-weight:600}
 .header-contact{display:flex;align-items:center;gap:16px}
 .header-contact .phone{font-weight:700;direction:ltr;color:var(--gold2)}
+.lang-btn{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:background .18s}
+.lang-btn:hover{background:rgba(212,175,55,.12)}
 .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:14px 32px;font-size:17px;text-align:center;transition:transform .18s,box-shadow .18s,filter .18s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.98)}
@@ -129,6 +131,7 @@ body::before{content:'';position:fixed;inset:0;background:url(data:image/jpeg;ba
     <div class="logo"><span class="gold-text">مشوارك براحتك</span><small>YOUR RIDE, YOUR WAY</small></div>
     <div class="header-contact">
       <span class="phone">0109 181 0410</span>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">English</button>
       <a class="btn btn-outline" href="tel:+201091810410">اتصل الآن</a>
     </div>
   </div>
@@ -354,20 +357,32 @@ if (typeof document !== "undefined") {
     $("daysWrap").hidden = airport;
     $("airportNote").hidden = !airport;
     if (airport) {
-      $("total").textContent = "500–1,000 ج.م";
-      $("detail").textContent = "حسب منطقتك والمسافة — السعر النهائي بيتأكد على واتساب قبل الحجز.";
+      $("total").textContent = "500–1,000 " + CUR();
+      $("detail").textContent = LANG === "en"
+        ? "Depends on your area and distance — the final price is confirmed on WhatsApp before booking."
+        : "حسب منطقتك والمسافة — السعر النهائي بيتأكد على واتساب قبل الحجز.";
       $("saved").textContent = "";
       return null;
     }
     var r = calcPrice(parseFloat($("hours").value), parseFloat($("km").value));
     var days = parseInt($("days").value, 10) || 1;
-    $("total").textContent = fmt(r.total * days) + " ج.م";
-    var parts = ["باقة " + r.base.hours + " ساعات (" + r.base.km + " كم) بـ" + fmt(r.base.price) + " ج.م"];
-    if (r.extraHours) parts.push(r.extraHours + " ساعة إضافية بـ" + fmt(r.extraHours * EXTRA_HOUR) + " ج.م");
-    if (r.extraKm) parts.push(r.extraKm + " كم زيادة بـ" + fmt(r.extraKm * EXTRA_KM) + " ج.م");
-    if (days > 1) parts.push("× " + days + " أيام");
+    $("total").textContent = fmt(r.total * days) + " " + CUR();
+    var en = LANG === "en";
+    var parts = [en
+      ? r.base.hours + "-hour package (" + r.base.km + " km) for " + fmt(r.base.price) + " EGP"
+      : "باقة " + r.base.hours + " ساعات (" + r.base.km + " كم) بـ" + fmt(r.base.price) + " ج.م"];
+    if (r.extraHours) parts.push(en
+      ? r.extraHours + " extra hour(s) for " + fmt(r.extraHours * EXTRA_HOUR) + " EGP"
+      : r.extraHours + " ساعة إضافية بـ" + fmt(r.extraHours * EXTRA_HOUR) + " ج.م");
+    if (r.extraKm) parts.push(en
+      ? r.extraKm + " extra km for " + fmt(r.extraKm * EXTRA_KM) + " EGP"
+      : r.extraKm + " كم زيادة بـ" + fmt(r.extraKm * EXTRA_KM) + " ج.م");
+    if (days > 1) parts.push(en ? "× " + days + " days" : "× " + days + " أيام");
     $("detail").textContent = parts.join(" + ");
-    $("saved").textContent = r.saved > 0 ? "وفّرنا عليك " + fmt(r.saved) + " ج.م باختيار الباقة الأرخص ليك." : "";
+    $("saved").textContent = r.saved > 0
+      ? (en ? "We saved you " + fmt(r.saved) + " EGP by picking the cheapest package for you."
+            : "وفّرنا عليك " + fmt(r.saved) + " ج.م باختيار الباقة الأرخص ليك.")
+      : "";
     return r;
   }
 
@@ -398,14 +413,17 @@ if (typeof document !== "undefined") {
 
   $("bookingForm").addEventListener("submit", function (e) {
     e.preventDefault();
+    var en = LANG === "en";
     var missing = [];
-    if (!$("name").value.trim()) missing.push("الاسم");
-    if (!$("phone").value.trim()) missing.push("رقم التليفون");
-    if (!$("date").value) missing.push("التاريخ");
-    if (!$("time").value) missing.push("ميعاد التحرك");
-    if (!$("pickup").value.trim()) missing.push("مكان الركوب");
+    if (!$("name").value.trim()) missing.push(en ? "your name" : "الاسم");
+    if (!$("phone").value.trim()) missing.push(en ? "your phone number" : "رقم التليفون");
+    if (!$("date").value) missing.push(en ? "the date" : "التاريخ");
+    if (!$("time").value) missing.push(en ? "the pickup time" : "ميعاد التحرك");
+    if (!$("pickup").value.trim()) missing.push(en ? "the pickup location" : "مكان الركوب");
     if (missing.length) {
-      $("formError").textContent = "من فضلك كمّل: " + missing.join("، ");
+      $("formError").textContent = en
+        ? "Please fill in: " + missing.join(", ")
+        : "من فضلك كمّل: " + missing.join("، ");
       return;
     }
     $("formError").textContent = "";
@@ -448,6 +466,187 @@ if (typeof document !== "undefined") {
     if ($("notes").value.trim()) lines.push("ملاحظات العميل: " + $("notes").value.trim());
     window.open("https://wa.me/201091810410?text=" + encodeURIComponent(lines.join("\n")), "_blank");
   });
+  // ===== تبديل اللغة عربي / English =====
+  var LANG = "ar";
+  try { LANG = localStorage.getItem("meshwarak-lang") || "ar"; } catch (e) {}
+  function CUR() { return LANG === "en" ? "EGP" : "ج.م"; }
+  var EN = {
+    "مشوارك براحتك": "Your Ride, Your Way",
+    "اتصل الآن": "Call now",
+    "القاهرة • بالحجز المسبق": "Cairo • Advance booking",
+    "سواق خاص بالساعة في القاهرة —": "Private driver by the hour in Cairo —",
+    "باقة تبدأ من 900 جنيه": "packages from 900 EGP",
+    "والسعر معروف قبل ما تركب": "and you know the price before you ride",
+    "احجز قبلها بيوم، والسائق يستناك في ميعادك بعربية هيونداي إلنترا مكيفة. مشاويرك واجتماعاتك والمطار، من غير ما تدوّر على عربية كل مرة.":
+      "Book a day ahead and your driver will be waiting on time in an air-conditioned Hyundai Elantra. Your trips, meetings and the airport — no more hunting for a car every time.",
+    "بنخدم: التجمع • مدينة نصر • مصر الجديدة • وسط البلد • الأهرامات • المتحف المصري الكبير • ومطار القاهرة":
+      "We serve: New Cairo (Tagamoa) • Nasr City • Heliopolis • Downtown • The Pyramids • The Grand Egyptian Museum • Cairo Airport",
+    "احسب سعرك واحجز على واتساب": "Get your price & book on WhatsApp",
+    "كل ساعة تشمل": "Every hour includes",
+    "20 كم": "20 km",
+    "• الكيلو الإضافي": "• Extra km",
+    "12.5 ج.م": "12.5 EGP",
+    "• الساعة الإضافية": "• Extra hour",
+    "300 ج.م": "300 EGP",
+    "الباقات": "PACKAGES",
+    "أسعار واضحة،": "Clear prices,",
+    "من غير مفاجآت": "no surprises",
+    "اختار الباقة، وشوف التكلفة التقريبية، وبعدين ابعت الطلب على واتساب.":
+      "Pick a package, see the estimated cost, then send your request on WhatsApp.",
+    "3 ساعات": "3 hours",
+    "تشمل 60 كم": "Includes 60 km",
+    "5 ساعات": "5 hours",
+    "تشمل 100 كم": "Includes 100 km",
+    "8 ساعات — يوم كامل": "8 hours — full day",
+    "تشمل 160 كم": "Includes 160 km",
+    "مطار القاهرة": "Cairo Airport",
+    "توصيل أو استقبال حسب منطقتك": "Pickup or drop-off, priced by your area",
+    "ج.م": "EGP",
+    "اضغط للحجز ←": "Tap to book →",
+    "الأكثر طلبًا": "Most popular",
+    "كل ساعة في الباقة فيها 20 كم. الكيلو الزيادة بـ12.5 ج.م، وكل ساعة إضافية بـ300 ج.م وبتضيف 20 كم لرصيدك. أي جزء من الساعة بيتحسب ساعة كاملة.":
+      "Every package hour includes 20 km. Extra kilometres are 12.5 EGP each, and each extra hour is 300 EGP and adds 20 km to your allowance. Any part of an hour counts as a full hour.",
+    "الحجز": "BOOKING",
+    "احسب سعرك": "Get your price",
+    "واحجز": "& book",
+    "الحاسبة بتختار لك أرخص باقة دايماً، والسعر النهائي بيتأكد على واتساب قبل الحجز.":
+      "The calculator always picks the cheapest package for you, and the final price is confirmed on WhatsApp before booking.",
+    "حاسبة السعر": "Price calculator",
+    "نوع المشوار": "Trip type",
+    "باقة بالساعة": "Hourly package",
+    "مطار القاهرة (توصيل / استقبال)": "Cairo Airport (pickup / drop-off)",
+    "عدد الساعات": "Number of hours",
+    "الكيلومترات المتوقعة": "Expected kilometres",
+    "الإجمالي التقديري": "Estimated total",
+    "سعر المطار من 500 لـ1,000 ج.م حسب منطقتك والمسافة. ابعت مكانك في طلب الحجز وهنرد عليك بالسعر النهائي قبل التأكيد.":
+      "Airport trips are 500–1,000 EGP depending on your area and distance. Send your location in the booking request and we will reply with the final price before confirming.",
+    "طلب الحجز": "Booking request",
+    "الاسم *": "Name *",
+    "رقم التليفون (واتساب) *": "Phone number (WhatsApp) *",
+    "التاريخ *": "Date *",
+    "ميعاد التحرك *": "Pickup time *",
+    "عدد أيام الحجز": "Number of booking days",
+    "يوم واحد": "1 day",
+    "يومين": "2 days",
+    "3 أيام": "3 days",
+    "4 أيام": "4 days",
+    "5 أيام": "5 days",
+    "6 أيام": "6 days",
+    "أسبوع (7 أيام)": "One week (7 days)",
+    "نفس الباقة كل يوم، والسعر التقديري بيتحسب على عدد الأيام.":
+      "The same package every day — the estimated price is multiplied by the number of days.",
+    "مكان الركوب *": "Pickup location *",
+    "الوجهة (اختياري)": "Destination (optional)",
+    "عدد الركاب": "Passengers",
+    "رقم الرحلة": "Flight number",
+    "ملاحظات (اختياري)": "Notes (optional)",
+    "ابعت طلب الحجز على واتساب": "Send booking request on WhatsApp",
+    "الدفع كاش أو InstaPay.": "Payment by cash or InstaPay.",
+    "الحجز الأساسي قبلها بيوم عشان نضمن لك الميعاد، وحجز نفس اليوم حسب التوفر. بعد ما تبعت الطلب هنرد عليك على واتساب بتأكيد الموعد.":
+      "Please book a day ahead so we can guarantee your time slot; same-day booking depends on availability. After you send the request, we will reply on WhatsApp to confirm your booking.",
+    "سواقك": "YOUR DRIVER",
+    "سواقك في": "Your driver at",
+    "مشوارك هيكون بعربية هيونداي إلنترا AD موديل 2020 مكيفة، والسائق جاهز قبل ميعادك. بتحجز قبلها بيوم على واتساب، والسعر بيتحسب قدامك قبل ما تركب، من غير مفاجآت في آخر المشوار.":
+      "Your ride is in an air-conditioned 2020 Hyundai Elantra AD, with your driver ready before your pickup time. Book a day ahead on WhatsApp, and the price is calculated in front of you before you ride — no surprises at the end of the trip.",
+    "هيونداي إلنترا AD 2020": "Hyundai Elantra AD 2020",
+    "تكييف قوي": "Strong A/C",
+    "4 ركاب": "4 passengers",
+    "شنطة واسعة": "Spacious trunk",
+    "واي فاي": "Wi-Fi",
+    "شواحن سريعة": "Fast chargers",
+    "مياه ومعقم": "Water & sanitizer",
+    "توصيل واستقبال مطار": "Airport pickup & drop-off",
+    "العربية من برّه": "The car from outside",
+    "الصالون من جوّه": "The interior",
+    "شنطة واسعة للشنط": "A spacious trunk for your bags",
+    "للحجز والاستفسار:": "For booking & enquiries:",
+    "— واتساب ومكالمات": "— WhatsApp & calls",
+    "© مشوارك براحتك — Your Ride, Your Way": "© Your Ride, Your Way — مشوارك براحتك",
+    "احجز عبر واتساب": "Book on WhatsApp",
+    "اتصل": "Call"
+  };
+  var EN_PH = {
+    "اسمك": "Your name",
+    "المنطقة والعنوان بالتفصيل": "Area and full address",
+    "رايح فين؟": "Where are you going?",
+    "مثال: MS777": "e.g. MS777",
+    "أي حاجة تحب نعرفها قبل المشوار؟": "Anything we should know before the trip?"
+  };
+  var EN_ARIA = {
+    "اختيار باقة 3 ساعات والانتقال للحجز": "Choose the 3-hour package and go to booking",
+    "اختيار باقة 5 ساعات والانتقال للحجز": "Choose the 5-hour package and go to booking",
+    "اختيار باقة 8 ساعات والانتقال للحجز": "Choose the 8-hour package and go to booking",
+    "اختيار توصيل أو استقبال المطار والانتقال للحجز": "Choose airport pickup or drop-off and go to booking"
+  };
+  var EN_ALT = {
+    "هيونداي إلنترا AD 2020 من الخارج": "Hyundai Elantra AD 2020 from outside",
+    "صالون هيونداي إلنترا AD من الداخل": "Hyundai Elantra AD interior",
+    "شنطة هيونداي إلنترا AD الواسعة مفتوحة": "Hyundai Elantra AD spacious trunk open"
+  };
+  var EN_PLACES = {
+    "الأهرامات": "The Pyramids",
+    "المتحف المصري الكبير": "The Grand Egyptian Museum",
+    "مطار القاهرة": "Cairo Airport",
+    "وسط البلد": "Downtown Cairo",
+    "التجمع": "New Cairo (Tagamoa)",
+    "مدينة نصر": "Nasr City",
+    "مصر الجديدة": "Heliopolis"
+  };
+  var TITLES = {
+    ar: "سواق خاص بالساعة في القاهرة | مشوارك براحتك – سائق خاص ومطار",
+    en: "Private Driver by the Hour in Cairo | Your Ride, Your Way – Chauffeur & Airport Transfers"
+  };
+
+  // حفظ النصوص الأصلية مرة واحدة عشان الرجوع للعربي يبقى زي ما كان بالظبط
+  var textNodes = [];
+  (function collect(node) {
+    node.childNodes.forEach(function (ch) {
+      if (ch.nodeType === 3 && ch.nodeValue.trim()) textNodes.push({ n: ch, ar: ch.nodeValue });
+      else if (ch.nodeType === 1 && ch.tagName !== "SCRIPT" && ch.tagName !== "STYLE") collect(ch);
+    });
+  })(document.body);
+
+  function applyLang() {
+    var en = LANG === "en";
+    document.documentElement.lang = en ? "en" : "ar";
+    document.documentElement.dir = en ? "ltr" : "rtl";
+    document.title = TITLES[LANG];
+    textNodes.forEach(function (t) {
+      var key = t.ar.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+      t.n.nodeValue = en && EN[key]
+        ? t.ar.replace(t.ar.trim(), EN[key])
+        : t.ar;
+    });
+    document.querySelectorAll("[placeholder]").forEach(function (el) {
+      if (!el.dataset.arPh) el.dataset.arPh = el.getAttribute("placeholder");
+      el.setAttribute("placeholder", en && EN_PH[el.dataset.arPh] ? EN_PH[el.dataset.arPh] : el.dataset.arPh);
+    });
+    document.querySelectorAll("[aria-label]").forEach(function (el) {
+      if (el.id === "langToggle") return;
+      if (!el.dataset.arAria) el.dataset.arAria = el.getAttribute("aria-label");
+      el.setAttribute("aria-label", en && EN_ARIA[el.dataset.arAria] ? EN_ARIA[el.dataset.arAria] : el.dataset.arAria);
+    });
+    document.querySelectorAll("img[alt]").forEach(function (el) {
+      if (!el.dataset.arAlt) el.dataset.arAlt = el.getAttribute("alt");
+      el.setAttribute("alt", en && EN_ALT[el.dataset.arAlt] ? EN_ALT[el.dataset.arAlt] : el.dataset.arAlt);
+    });
+    document.querySelectorAll("#places option").forEach(function (el) {
+      if (!el.dataset.arVal) el.dataset.arVal = el.value;
+      el.value = en && EN_PLACES[el.dataset.arVal] ? EN_PLACES[el.dataset.arVal] : el.dataset.arVal;
+    });
+    var btn = $("langToggle");
+    btn.textContent = en ? "عربي" : "English";
+    btn.setAttribute("aria-label", en ? "التبديل إلى العربية" : "Switch to English");
+    updateEstimate();
+  }
+
+  $("langToggle").addEventListener("click", function () {
+    LANG = LANG === "en" ? "ar" : "en";
+    try { localStorage.setItem("meshwarak-lang", LANG); } catch (e) {}
+    applyLang();
+  });
+  if (LANG === "en") applyLang();
+
 }
 </script>
 </body>
