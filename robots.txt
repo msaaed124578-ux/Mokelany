@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://msaaed124578-ux.github.io/Mokelany/sitemap.xml
