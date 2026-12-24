@@ -540,8 +540,8 @@ if (typeof document !== "undefined") {
       return;
     }
     var phoneDigits = $("phone").value.replace(/[^0-9]/g, "");
-    if (!/^(01[0125][0-9]{8}|201[0125][0-9]{8})$/.test(phoneDigits)) {
-      $("formError").textContent = LANG === "ar" ? "اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ01" : "Please enter a valid Egyptian mobile number (11 digits starting with 01)";
+    if (!/^[0-9]{7,15}$/.test(phoneDigits)) {
+      $("formError").textContent = LANG === "ar" ? "اكتب رقم موبايل صحيح بكود الدولة، مثال +20 أو +966" : "Please enter a valid mobile number with country code, e.g. +20 or +966";
       $("phone").focus();
       return;
     }
