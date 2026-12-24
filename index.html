@@ -539,6 +539,18 @@ if (typeof document !== "undefined") {
       $("formError").textContent = T("errPrefix") + missing.join(LANG === "ar" ? "، " : ", ");
       return;
     }
+    var phoneDigits = $("phone").value.replace(/[^0-9]/g, "");
+    if (!/^(01[0125][0-9]{8}|201[0125][0-9]{8})$/.test(phoneDigits)) {
+      $("formError").textContent = LANG === "ar" ? "اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ01" : "Please enter a valid Egyptian mobile number (11 digits starting with 01)";
+      $("phone").focus();
+      return;
+    }
+    var todayStr = new Date(); todayStr = todayStr.getFullYear() + "-" + String(todayStr.getMonth()+1).padStart(2,"0") + "-" + String(todayStr.getDate()).padStart(2,"0");
+    if ($("date").value < todayStr) {
+      $("formError").textContent = LANG === "ar" ? "التاريخ ده عدى، اختار تاريخ من النهاردة وطالع" : "That date has passed, please pick today or later";
+      $("date").focus();
+      return;
+    }
     $("formError").textContent = "";
     var airport = $("service").value === "airport";
     var lines = ["طلب حجز جديد — مشوارك براحتك", "——————————"];
@@ -845,6 +857,8 @@ if (typeof document !== "undefined") {
     });
   });
 })();
+</script>
+<script>(function(){var d=new Date();var s=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");var el=document.getElementById("date");if(el)el.min=s;})();
 </script>
 </body>
 </html>
