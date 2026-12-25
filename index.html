@@ -868,5 +868,22 @@ if (typeof document !== "undefined") {
 </script>
 <script>(function(){var d=new Date();var s=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");var el=document.getElementById("date");if(el)el.min=s;})();
 </script>
-<style id="meshwarak-tap-fx">a,button,.card,.package,.pkg{position:relative;overflow:hidden}button:active,a:active{transform:scale(.97)}.tap-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,215,130,.85),rgba(255,215,130,0) 70%);transform:translate(-50%,-50%) scale(0);animation:tapRipple .6s ease-out forwards;z-index:5}@keyframes tapRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}.tap-shine::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:tapShine .7s ease;pointer-events:none}@keyframes tapShine{to{left:130%}}</style><script>document.addEventListener('pointerdown',function(e){var t=e.target.closest('a,button,.card,.package,.pkg');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,span=document.createElement('span');span.className='tap-ripple';span.style.width=span.style.height=d+'px';span.style.left=(e.clientX-r.left)+'px';span.style.top=(e.clientY-r.top)+'px';t.appendChild(span);t.classList.remove('tap-shine');void t.offsetWidth;t.classList.add('tap-shine');setTimeout(function(){span.remove();t.classList.remove('tap-shine')},750)},true);</script></body>
+<style id="meshwarak-tap-fx">
+/* Fix: package cards must NOT clip the "most popular" badge */
+.cards{margin-top:28px}
+.card{overflow:visible}
+.card.pop{padding-top:30px}
+.card .badge{top:-15px;z-index:6}
+.card:active{transform:scale(.98)}
+/* Always-on shine on buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-70%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);pointer-events:none;z-index:2;animation:btnShine 2.6s ease-in-out infinite}
+.btn-green::after{animation-delay:.7s}
+.btn-outline::after{animation-delay:1.3s;background:linear-gradient(105deg,transparent,rgba(255,215,130,.45),transparent)}
+@keyframes btnShine{0%{left:-70%}55%{left:135%}100%{left:135%}}
+button:active,a.btn:active{transform:scale(.97)}
+.tap-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,215,130,.85),rgba(255,215,130,0) 70%);transform:translate(-50%,-50%) scale(0);animation:tapRipple .6s ease-out forwards;z-index:3}
+@keyframes tapRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
+</style><script>document.addEventListener('pointerdown',function(e){var t=e.target.closest('a.btn,button.btn');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,span=document.createElement('span');span.className='tap-ripple';span.style.width=span.style.height=d+'px';span.style.left=(e.clientX-r.left)+'px';span.style.top=(e.clientY-r.top)+'px';t.appendChild(span);setTimeout(function(){span.remove()},700)},true);</script></body>
 </html>
