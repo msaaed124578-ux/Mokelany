@@ -182,7 +182,6 @@ body::before{content:'';position:fixed;inset:0;background:url(data:image/jpeg;ba
 .card{isolation:isolate}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;clip-path:inset(0 round 18px);background:linear-gradient(105deg,transparent 20%,rgba(246,225,154,.38) 48%,rgba(255,255,255,.55) 52%,transparent 80%);transform:translateX(135%) skewX(-18deg);opacity:0;pointer-events:none;z-index:1}
 .card.fx-selected{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 18px 44px rgba(212,175,55,.28),0 0 28px rgba(212,175,55,.35)}
-.card.fx-selected::after{content:"✓";position:absolute;top:10px;inset-inline-end:10px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--gold-grad);color:#171106;font-size:16px;font-weight:900;box-shadow:0 6px 16px rgba(212,175,55,.45);z-index:3}
 .card.fx-tap{animation:fxCardTap .58s cubic-bezier(.2,.9,.3,1.25);z-index:5}
 .card.fx-tap::before{animation:fxCardWave .62s ease-out}
 @keyframes fxCardTap{0%{transform:scale(1)}38%{transform:scale(1.045);box-shadow:0 0 0 2px var(--gold2),0 22px 50px rgba(212,175,55,.38),0 0 38px rgba(246,225,154,.55)}68%{transform:scale(.995)}100%{transform:scale(1)}}
