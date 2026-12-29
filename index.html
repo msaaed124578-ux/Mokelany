@@ -175,7 +175,7 @@ footer a{color:var(--gold2);font-weight:800}
 .hero .wrap > *:nth-child(2){animation-delay:.08s}.hero .wrap > *:nth-child(3){animation-delay:.16s}
 .hero .wrap > *:nth-child(4){animation-delay:.24s}.hero .wrap > *:nth-child(5){animation-delay:.32s}
 .hero .wrap > *:nth-child(6){animation-delay:.4s}.hero .wrap > *:nth-child(7){animation-delay:.48s}
-body::before{content:'';position:fixed;inset:0;background:url(images/bg-portrait.svg) center/cover no-repeat;opacity:.45;z-index:-1;pointer-events:none}@media(min-aspect-ratio:1/1){body::before{content:'';position:fixed;inset:0;background:url(images/bg-wide.svg) center/cover no-repeat;opacity:.45;z-index:-1;pointer-events:none}}html{background:var(--bg)}.faq{max-width:820px;margin:0 auto}
+body::before{content:'';position:fixed;inset:0;background:url(images/bg-portrait.webp) center/cover no-repeat;opacity:.45;z-index:-1;pointer-events:none}@media(min-aspect-ratio:1/1){body::before{content:'';position:fixed;inset:0;background:url(images/bg-wide.webp) center/cover no-repeat;opacity:.45;z-index:-1;pointer-events:none}}html{background:var(--bg)}.faq{max-width:820px;margin:0 auto}
 .faq details{border:1px solid var(--line);border-radius:16px;background:rgba(13,17,28,.72);margin:0 0 12px;padding:4px 18px}
 .faq summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:14px 0;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
@@ -378,9 +378,9 @@ body::before{content:'';position:fixed;inset:0;background:url(images/bg-portrait
         <span>هيونداي إلنترا AD 2020</span><span>تكييف قوي</span><span>4 ركاب</span><span>شنطة واسعة</span><span>واي فاي</span><span>شواحن سريعة</span><span>مياه ومعقم</span><span>توصيل واستقبال مطار</span>
       </div>
       <div class="gallery">
-        <figure><img src="images/car-exterior.svg" alt="هيونداي إلنترا AD 2020 من الخارج" loading="lazy"><figcaption>العربية من برّه</figcaption></figure>
-        <figure><img src="images/car-interior.svg" alt="صالون هيونداي إلنترا AD من الداخل" loading="lazy"><figcaption>الصالون من جوّه</figcaption></figure>
-        <figure><img src="images/car-trunk.svg" alt="شنطة هيونداي إلنترا AD الواسعة مفتوحة" loading="lazy"><figcaption>شنطة واسعة للشنط</figcaption></figure>
+        <figure><img src="images/car-exterior.webp" alt="هيونداي إلنترا AD 2020 من الخارج" loading="lazy"><figcaption>العربية من برّه</figcaption></figure>
+        <figure><img src="images/car-interior.webp" alt="صالون هيونداي إلنترا AD من الداخل" loading="lazy"><figcaption>الصالون من جوّه</figcaption></figure>
+        <figure><img src="images/car-trunk.webp" alt="شنطة هيونداي إلنترا AD الواسعة مفتوحة" loading="lazy"><figcaption>شنطة واسعة للشنط</figcaption></figure>
       </div>
     </div>
   </div>
@@ -395,7 +395,7 @@ body::before{content:'';position:fixed;inset:0;background:url(images/bg-portrait
       <h2>شوف مشوارك براحتك</h2>
       <p class="video-sub">جولة سريعة في عربيتك ومشوارك في القاهرة.</p>
       <div class="video-shell">
-        <video id="reelVideo" preload="none" playsinline poster="images/bg-portrait.svg" aria-label="شغّل الفيديو"></video>
+        <video id="reelVideo" preload="none" playsinline poster="images/bg-portrait.webp" aria-label="شغّل الفيديو"></video>
         <button type="button" id="reelPlay" class="video-play" aria-label="شغّل الفيديو"><span class="video-play-icon" aria-hidden="true">▶</span><span class="video-play-label">شغّل الفيديو</span></button>
         <div id="reelStatus" class="video-status" hidden><span id="reelLoading" class="video-loading">بيحمّل الفيديو…</span><span id="reelError" hidden>الفيديو ما اتحمّلش، كلمنا واتساب على <a href="tel:+201091810410" dir="ltr">0109 181 0410</a></span></div>
       </div>
@@ -907,7 +907,7 @@ if (typeof document !== "undefined") {
   var status = document.getElementById("reelStatus");
   var loading = document.getElementById("reelLoading");
   var errorBox = document.getElementById("reelError");
-  video.poster = "images/bg-portrait.svg";
+  video.poster = "images/bg-portrait.webp";
   var loaded = false;
   function showLoading() {
     status.hidden = false;
