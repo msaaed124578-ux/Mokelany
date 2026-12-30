@@ -198,8 +198,25 @@ body::before{content:'';position:fixed;inset:0;background:url(images/bg-portrait
 @keyframes fxCardWave{0%{transform:translateX(135%) skewX(-18deg);opacity:0}25%{opacity:1}100%{transform:translateX(-135%) skewX(-18deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.card.fx-tap,.card.fx-tap::before{animation:none}.card::before{display:none}}
 </style>
+<style>
+/* News ticker */
+.news-ticker{position:sticky;top:0;z-index:61;height:36px;overflow:hidden;direction:rtl;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.news-ticker__track{display:flex;width:max-content;height:36px;align-items:center;animation:news-ticker-move 36s linear infinite;will-change:transform}
+.news-ticker__group{display:flex;align-items:center;flex:none}
+.news-ticker__item{white-space:nowrap;font-size:14px;font-weight:800;line-height:36px;padding:0 14px}
+.news-ticker__dot{font-size:9px;line-height:36px}
+.news-ticker:hover .news-ticker__track,.news-ticker:active .news-ticker__track,.news-ticker:focus-visible .news-ticker__track,.news-ticker.is-paused .news-ticker__track{animation-play-state:paused}
+.news-ticker:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@keyframes news-ticker-move{from{transform:translateX(0)}to{transform:translateX(50%)}}
+header{top:36px}
+html{scroll-padding-top:118px}
+@media (prefers-reduced-motion:reduce){.news-ticker__track{animation:none}}
+.news-ticker--ride{background:linear-gradient(90deg,#07090f,#241a08 55%,#0c101c);color:#f4f1e8;border-bottom:1px solid rgba(212,175,55,.65);box-shadow:0 2px 14px rgba(212,175,55,.16)}
+.news-ticker--ride .news-ticker__dot{color:#f1d27a}
+</style>
 </head>
 <body>
+<div class="news-ticker news-ticker--ride" role="button" tabindex="0" aria-pressed="false" aria-label="شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل" title="دوس للإيقاف أو التشغيل" onclick="this.classList.toggle('is-paused');this.setAttribute('aria-pressed',this.classList.contains('is-paused'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div class="news-ticker__track"><div class="news-ticker__group"><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div><div class="news-ticker__group" aria-hidden="true"><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div></div></div>
 
 <header>
   <div class="wrap header-in">
