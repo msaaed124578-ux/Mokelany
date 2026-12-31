@@ -497,6 +497,45 @@ if (typeof document !== "undefined") {
     return str;
   }
 
+  // الإجمالي بيتدحرج بسلاسة لما السعر يتغير (روح NumberFlow من غير مكتبة)
+  var shownTotal = null, totalRaf = 0;
+  function setTotalText(txt) {
+    if (totalRaf) cancelAnimationFrame(totalRaf);
+    totalRaf = 0;
+    $("total").textContent = txt;
+  }
+  function rollTotal(target) {
+    var el = $("total");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || shownTotal === null || shownTotal === target) {
+      if (totalRaf) cancelAnimationFrame(totalRaf);
+      totalRaf = 0;
+      shownTotal = target;
+      el.textContent = fmt(target) + " " + CUR();
+      return;
+    }
+    if (totalRaf) cancelAnimationFrame(totalRaf);
+    var from = shownTotal, start = null, dur = 300;
+    var live = el.parentElement;
+    if (live) live.setAttribute("aria-live", "off");
+    function frame(ts) {
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      shownTotal = from + (target - from) * e;
+      if (t < 1) {
+        el.textContent = fmt(Math.round(shownTotal)) + " " + CUR();
+        totalRaf = requestAnimationFrame(frame);
+      } else {
+        totalRaf = 0;
+        shownTotal = target;
+        if (live) live.setAttribute("aria-live", "polite");
+        el.textContent = fmt(target) + " " + CUR();
+      }
+    }
+    totalRaf = requestAnimationFrame(frame);
+  }
+
   function updateEstimate() {
     var airport = $("service").value === "airport";
     $("packageFields").hidden = airport;
@@ -504,14 +543,14 @@ if (typeof document !== "undefined") {
     $("daysWrap").hidden = airport;
     $("airportNote").hidden = !airport;
     if (airport) {
-      $("total").textContent = LANG === "ar" ? "من 600 لـ900 ج.م" : "600–900 EGP";
+      setTotalText(LANG === "ar" ? "من 600 لـ900 ج.م" : "600–900 EGP");
       $("detail").textContent = "";
       $("saved").textContent = "";
       return null;
     }
     var r = calcPrice(parseFloat($("hours").value), parseFloat($("km").value));
     var days = parseInt($("days").value, 10) || 1;
-    $("total").textContent = fmt(r.total * days) + " " + CUR();
+    rollTotal(r.total * days);
     var parts = [T("pkg", {h: r.base.hours, km: r.base.km, price: fmt(r.base.price)})];
     if (r.extraHours) parts.push(T("extraHour", {n: r.extraHours, price: fmt(r.extraHours * EXTRA_HOUR)}));
     if (r.extraKm) parts.push(T("extraKm", {n: r.extraKm, price: fmt(r.extraKm * EXTRA_KM)}));
@@ -557,7 +596,8 @@ if (typeof document !== "undefined") {
       }
       updateEstimate();
       tapCardFx(card, function () {
-        document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
+        var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("book").scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
       });
     }
     card.addEventListener("click", pick);
@@ -993,5 +1033,67 @@ button:active,a.btn:active{transform:scale(.97)}
 .tap-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,215,130,.85),rgba(255,215,130,0) 70%);transform:translate(-50%,-50%) scale(0);animation:tapRipple .6s ease-out forwards;z-index:3}
 @keyframes tapRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
-</style><script>document.addEventListener('pointerdown',function(e){var t=e.target.closest('a.btn,button.btn');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,span=document.createElement('span');span.className='tap-ripple';span.style.width=span.style.height=d+'px';span.style.left=(e.clientX-r.left)+'px';span.style.top=(e.clientY-r.top)+'px';t.appendChild(span);setTimeout(function(){span.remove()},700)},true);</script></body>
+</style><script>document.addEventListener('pointerdown',function(e){var t=e.target.closest('a.btn,button.btn');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,span=document.createElement('span');span.className='tap-ripple';span.style.width=span.style.height=d+'px';span.style.left=(e.clientX-r.left)+'px';span.style.top=(e.clientY-r.top)+'px';t.appendChild(span);setTimeout(function(){span.remove()},700)},true);</script><style>
+/* لمسات حركة خفيفة من جدول مكتبات الواجهات — CSS/JS جوه الملف، من غير أي مكتبة */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+header{background:rgba(7,9,15,.8);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+.sticky-bar{background:rgba(7,9,15,.84);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+.btn{transition:transform .24s var(--ease),box-shadow .24s var(--ease),filter .24s var(--ease),background .24s var(--ease)}
+.card{transition:transform .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease)}
+.lang-btn{transition:background .22s var(--ease),box-shadow .22s var(--ease),transform .22s var(--ease)}
+.lang-btn:active{transform:scale(.97)}
+.lang-arrow{transition:transform .22s var(--ease)}
+.lang-option{transition:background .2s var(--ease)}
+input,select,textarea{transition:border-color .22s var(--ease),box-shadow .22s var(--ease)}
+details{transition:border-color .25s var(--ease)}
+.video-play{transition:background .25s var(--ease)}
+.hero .wrap > *{animation:rise .5s var(--ease) both}
+.hero .wrap > *:nth-child(2){animation-delay:.05s}.hero .wrap > *:nth-child(3){animation-delay:.1s}
+.hero .wrap > *:nth-child(4){animation-delay:.15s}.hero .wrap > *:nth-child(5){animation-delay:.2s}
+.hero .wrap > *:nth-child(6){animation-delay:.25s}.hero .wrap > *:nth-child(7){animation-delay:.3s}
+.estimate .total{font-variant-numeric:tabular-nums}
+.rv{opacity:0;transform:translateY(14px)}
+.rv-in{opacity:1;transform:none;transition:opacity .35s var(--ease) var(--d,0ms),transform .35s var(--ease) var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.hero .wrap > *{animation:none}
+.rv{opacity:1;transform:none}
+.rv-in{transition:none}
+.btn,.card,.lang-btn,.lang-arrow,.lang-option,input,select,textarea,details,.video-play{transition:none}
+.tap-ripple{display:none}
+}
+</style>
+<script>
+(function () {
+  // ظهور متدرج خفيف عند السكرول — المحتوى ظاهر أصلًا لو الجافاسكربت واقف
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var els = document.querySelectorAll(".cards .card, section > .wrap > .kicker, section > .wrap > h2, section > .wrap > .lead, .panel, .driver, .video-card, .faq details");
+  if (!els.length) return;
+  els.forEach(function (el) { el.classList.add("rv"); });
+  var io = new IntersectionObserver(function (entries) {
+    var vis = entries.filter(function (e) { return e.isIntersecting; });
+    vis.forEach(function (e, i) {
+      var el = e.target;
+      io.unobserve(el);
+      var d = Math.min(i, 4) * 60;
+      el.style.setProperty("--d", d + "ms");
+      requestAnimationFrame(function () { el.classList.add("rv-in"); });
+      setTimeout(function () {
+        el.classList.remove("rv", "rv-in");
+        el.style.removeProperty("--d");
+      }, 430 + d);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+  // شبكة أمان: أي عنصر في الشاشة ولسه مخفي بعد 4 ثواني يظهر فورًا
+  setTimeout(function () {
+    document.querySelectorAll(".rv:not(.rv-in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.remove("rv");
+    });
+  }, 4000);
+})();
+</script>
+</body>
 </html>
