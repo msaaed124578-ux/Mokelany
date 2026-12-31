@@ -216,9 +216,20 @@ html{scroll-padding-top:118px}
 @media (prefers-reduced-motion:reduce){.news-ticker__track{animation:none}}
 .news-ticker--ride{background:linear-gradient(90deg,#07090f,#241a08 55%,#0c101c);color:#f4f1e8;border-bottom:1px solid rgba(212,175,55,.65);box-shadow:0 2px 14px rgba(212,175,55,.16)}
 .news-ticker--ride .news-ticker__dot{color:#f1d27a}
+
+/* Welcome 2027 effect (temporary, auto-expires end of 2027-01-05 Cairo) */
+.welcome2027-strip{text-align:center;font-size:14px;font-weight:800;padding:7px 10px;background:linear-gradient(90deg,#7a5b12,#b8912a,#7a5b12);color:#fff8e1}
+.welcome2027-year{font-family:"Cairo","Tajawal",sans-serif;font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.2;margin:0 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.welcome2027-shine{background:linear-gradient(100deg,#f6e27a 20%,#fffbe6 40%,#d4af37 60%,#f6e27a 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcome2027-shine 4.5s ease-in-out infinite}
+@keyframes welcome2027-shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+#welcome2027Fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
+@media(max-width:560px){.welcome2027-strip{font-size:13px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.welcome2027-shine{animation:none}}
 </style>
 </head>
 <body>
+<div class="welcome2027-strip" id="welcome2027Strip" hidden>✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦</div>
+<canvas id="welcome2027Fx" aria-hidden="true" hidden></canvas>
 <div class="news-ticker news-ticker--ride" role="button" tabindex="0" aria-pressed="false" aria-label="شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل" title="دوس للإيقاف أو التشغيل" onclick="this.classList.toggle('is-paused');this.setAttribute('aria-pressed',this.classList.contains('is-paused'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div class="news-ticker__track"><div class="news-ticker__group"><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div><div class="news-ticker__group" aria-hidden="true"><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل مطار القاهرة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">السعر شامل البنزين وكارتات الكباري</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">حجز بالساعة</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عربية مكيفة ومريحة</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div></div></div>
 
 <header>
@@ -234,6 +245,7 @@ html{scroll-padding-top:118px}
 
 <div class="hero">
   <div class="wrap">
+    <p class="welcome2027-year" id="welcome2027Year" hidden>أهلاً بـ <span class="welcome2027-shine">2027</span></p>
     <span class="eyebrow">القاهرة • بالحجز المسبق</span>
     <h1>سواق خاص بالساعة في القاهرة — <span class="gold-text">باقة تبدأ من 900 جنيه</span> والسعر معروف قبل ما تركب</h1>
     <p class="sub">احجز قبلها بيوم، والسائق يستناك في ميعادك بعربية هيونداي إلنترا مكيفة. مشاويرك واجتماعاتك والمطار، من غير ما تدوّر على عربية كل مرة.</p>
@@ -956,6 +968,9 @@ if (typeof document !== "undefined") {
   var TICKER_ARIA = {"en": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Moving news ticker, tap to pause or play", "دوس للإيقاف أو التشغيل": "Tap to pause or play"}, "de": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Laufband, antippen zum Anhalten oder Abspielen", "دوس للإيقاف أو التشغيل": "Antippen zum Anhalten oder Abspielen"}, "fr": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Bandeau défilant, touchez pour mettre en pause ou relancer", "دوس للإيقاف أو التشغيل": "Touchez pour mettre en pause ou relancer"}, "nl": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Lopende nieuwsbalk, tik om te pauzeren of af te spelen", "دوس للإيقاف أو التشغيل": "Tik om te pauzeren of af te spelen"}, "ko": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "움직이는 뉴스 티커, 눌러서 일시정지 또는 재생", "دوس للإيقاف أو التشغيل": "눌러서 일시정지 또는 재생"}, "zh": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "滚动新闻条，点击暂停或播放", "دوس للإيقاف أو التشغيل": "点击暂停或播放"}, "hi": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "चलती न्यूज़ पट्टी, रोकने या चलाने के लिए टैप करें", "دوس للإيقاف أو التشغيل": "रोकने या चलाने के लिए टैप करें"}, "ru": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Бегущая строка, нажмите, чтобы остановить или запустить", "دوس للإيقاف أو التشغيل": "Нажмите, чтобы остановить или запустить"}, "es": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Cinta de noticias en movimiento, toca para pausar o reproducir", "دوس للإيقاف أو التشغيل": "Toca para pausar o reproducir"}, "it": {"شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل": "Barra notizie scorrevole, tocca per mettere in pausa o riprendere", "دوس للإيقاف أو التشغيل": "Tocca per mettere in pausa o riprendere"}};
   Object.assign(EN, TICKER_TR.en); Object.assign(EN_ARIA, TICKER_ARIA.en);
   Object.keys(TICKER_TR).forEach(function (l) { if (TR[l]) { Object.assign(TR[l].t, TICKER_TR[l]); Object.assign(TR[l].aria, TICKER_ARIA[l]); } });
+  var WELCOME_TR = {"en": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ Happy New Year ✦ Your ride in 2027, your way ✦", "أهلاً بـ": "Welcome to"}, "de": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ Frohes neues Jahr ✦ Ihre Fahrt 2027, ganz entspannt ✦", "أهلاً بـ": "Willkommen im"}, "fr": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ Bonne année ✦ Vos trajets en 2027, en toute tranquillité ✦", "أهلاً بـ": "Bienvenue en"}, "nl": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ Gelukkig nieuwjaar ✦ Uw rit in 2027, op uw manier ✦", "أهلاً بـ": "Welkom in"}, "ko": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ 새해 복 많이 받으세요 ✦ 2027년에도 편안한 이동 ✦", "أهلاً بـ": "환영합니다"}, "zh": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ 新年快乐 ✦ 2027年出行更舒心 ✦", "أهلاً بـ": "欢迎来到"}, "hi": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ नया साल मुबारक हो ✦ 2027 में आपकी सवारी, आपके तरीके से ✦", "أهلاً بـ": "स्वागत है"}, "ru": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ С Новым годом ✦ Ваши поездки в 2027 году с комфортом ✦", "أهلاً بـ": "Добро пожаловать в"}, "es": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ Feliz Año Nuevo ✦ Tu viaje en 2027, a tu manera ✦", "أهلاً بـ": "Bienvenido a"}, "it": {"✦ سنة جديدة سعيدة ✦ مشوارك في 2027 براحتك ✦": "✦ Buon anno ✦ Il tuo viaggio nel 2027, a modo tuo ✦", "أهلاً بـ": "Benvenuti nel"}};
+  Object.assign(EN, WELCOME_TR.en);
+  Object.keys(WELCOME_TR).forEach(function (l) { if (TR[l]) Object.assign(TR[l].t, WELCOME_TR[l]); });
 
   // حفظ النصوص الأصلية مرة واحدة عشان الرجوع للعربي يبقى زي ما كان بالظبط
   var textNodes = [];
@@ -1229,6 +1244,77 @@ body{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
     entries.forEach(function (e) { bar.classList.toggle("is-hidden", e.isIntersecting); });
   }, { threshold: 0.04 });
   io.observe(form);
+})();
+</script>
+<script>
+(function () {
+  // تأثير ترحيب ويلكم 2027 — مؤقت 5 أيام، بيختفي لوحده بعد نهاية 2027-01-05 بتوقيت القاهرة
+  var END = Date.parse("2027-01-05T23:59:59+02:00");
+  var strip = document.getElementById("welcome2027Strip");
+  var year = document.getElementById("welcome2027Year");
+  var canvas = document.getElementById("welcome2027Fx");
+  function cleanup() {
+    if (strip) strip.remove();
+    if (year) year.remove();
+    if (canvas) canvas.remove();
+  }
+  if (!strip || !year || !canvas || Date.now() > END) { cleanup(); return; }
+  strip.hidden = false;
+  year.hidden = false;
+  setTimeout(cleanup, Math.max(0, END - Date.now() + 1000));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  canvas.hidden = false;
+  var W = 0, H = 0, parts = [], raf = null;
+  var COLORS = ["212,175,55", "241,210,122", "255,248,225"];
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeParts() {
+    var n = Math.max(22, Math.min(46, Math.round(W / 26)));
+    parts = [];
+    for (var i = 0; i < n; i++) {
+      parts.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2,
+        vy: .25 + Math.random() * .55, sway: Math.random() * Math.PI * 2,
+        swaySpeed: .004 + Math.random() * .01, tw: Math.random() * Math.PI * 2,
+        c: COLORS[i % COLORS.length], star: i % 3 === 0 });
+    }
+  }
+  function drawStar(x, y, r, alpha, c) {
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = "rgba(" + c + "," + alpha + ")";
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var ang = i * Math.PI / 4, rad = (i % 2 === 0) ? r * 2.1 : r * .8;
+      var px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      p.y += p.vy; p.sway += p.swaySpeed; p.tw += .03;
+      var x = p.x + Math.sin(p.sway) * 14;
+      var alpha = .35 + Math.abs(Math.sin(p.tw)) * .55;
+      if (p.star) drawStar(x, p.y, p.r, alpha, p.c);
+      else { ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + p.c + "," + alpha + ")"; ctx.fill(); }
+      if (p.y > H + 8) { p.y = -8; p.x = Math.random() * W; }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  resize(); makeParts(); raf = requestAnimationFrame(frame);
+  window.addEventListener("resize", function () { resize(); makeParts(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; }
+    else if (!document.hidden && !raf && document.body.contains(canvas)) raf = requestAnimationFrame(frame);
+  });
 })();
 </script>
 </body>
