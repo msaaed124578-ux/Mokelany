@@ -321,22 +321,22 @@ html{scroll-padding-top:118px}
         <div class="row2">
           <div>
             <label for="name">الاسم *</label>
-            <input id="name" type="text" autocomplete="name" placeholder="اسمك" required>
+            <input id="name" type="text" autocomplete="name" placeholder="اسمك" required aria-describedby="errName"><span class="field-error" id="errName"></span>
           </div>
           <div>
             <label for="phone">رقم التليفون (واتساب) *</label>
-            <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+            <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required aria-describedby="errPhone"><span class="field-error" id="errPhone"></span>
             <small class="hint" style="display:block;margin-top:4px;opacity:.85">لازم الرقم يكون عليه واتساب عشان نأكد لك الحجز عليه</small>
           </div>
         </div>
         <div class="row2">
           <div>
             <label for="date">التاريخ *</label>
-            <input id="date" type="date" required>
+            <input id="date" type="date" required aria-describedby="errDate"><span class="field-error" id="errDate"></span>
           </div>
           <div>
             <label for="time">ميعاد التحرك *</label>
-            <input id="time" type="time" required>
+            <input id="time" type="time" required aria-describedby="errTime"><span class="field-error" id="errTime"></span>
           </div>
         </div>
         <div id="daysWrap">
@@ -353,7 +353,7 @@ html{scroll-padding-top:118px}
           <p class="note" style="margin-top:6px">نفس الباقة كل يوم، والسعر التقديري بيتحسب على عدد الأيام.</p>
         </div>
         <label for="pickup">مكان الركوب *</label>
-        <input id="pickup" type="text" placeholder="المنطقة والعنوان بالتفصيل">
+        <input id="pickup" type="text" placeholder="المنطقة والعنوان بالتفصيل" required aria-describedby="errPickup"><span class="field-error" id="errPickup"></span>
         <label for="destination">الوجهة (اختياري)</label>
         <input id="destination" list="places" type="text" placeholder="رايح فين؟">
         <div class="row2">
@@ -370,7 +370,8 @@ html{scroll-padding-top:118px}
         </div>
         <label for="notes">ملاحظات (اختياري)</label>
         <textarea id="notes" rows="2" placeholder="أي حاجة تحب نعرفها قبل المشوار؟"></textarea>
-        <p class="error" id="formError"></p>
+        <p class="error" id="formError" role="alert"></p>
+        <p class="note"><strong style="color:var(--gold2)">السعر شامل البنزين وكارتات الكباري، وكارتة المطار غير شاملة التسعيرة. الدفع كاش أو InstaPay.</strong> الحجز الأساسي قبلها بيوم عشان نضمن لك الميعاد، وحجز نفس اليوم حسب التوفر. بعد ما تبعت الطلب هنرد عليك على واتساب بتأكيد الموعد.</p>
         <button class="btn btn-green" type="submit" style="margin-top:14px">ابعت طلب الحجز على واتساب</button>
         <div class="wa-fallback" id="waFallback" hidden>
           <p class="wa-hint">لو واتساب ما فتحش، انسخ الرسالة وابعتها على الرقم ده</p>
@@ -379,7 +380,6 @@ html{scroll-padding-top:118px}
           <p class="wa-fail" id="copyFail" hidden></p>
           <textarea class="wa-manual" id="bookingMsgText" rows="7" readonly hidden aria-label="رسالة الحجز للنسخ اليدوي"></textarea>
         </div>
-        <p class="note"><strong style="color:var(--gold2)">السعر شامل البنزين وكارتات الكباري، وكارتة المطار غير شاملة التسعيرة. الدفع كاش أو InstaPay.</strong> الحجز الأساسي قبلها بيوم عشان نضمن لك الميعاد، وحجز نفس اليوم حسب التوفر. بعد ما تبعت الطلب هنرد عليك على واتساب بتأكيد الموعد.</p>
       <datalist id="places"><option value="الأهرامات"></option><option value="المتحف المصري الكبير"></option><option value="مطار القاهرة"></option><option value="وسط البلد"></option><option value="التجمع"></option><option value="مدينة نصر"></option><option value="مصر الجديدة"></option></datalist></form>
 
     </div>
@@ -653,28 +653,65 @@ if (typeof document !== "undefined") {
     }
   });
 
+  function clearFieldErrors() {
+    ["name", "phone", "date", "time", "pickup"].forEach(function (id) {
+      var box = $("err" + id.charAt(0).toUpperCase() + id.slice(1));
+      if (box) box.textContent = "";
+      $(id).setAttribute("aria-invalid", "false");
+    });
+  }
+  function markFieldError(id, msg) {
+    var box = $("err" + id.charAt(0).toUpperCase() + id.slice(1));
+    if (box) box.textContent = msg;
+    $(id).setAttribute("aria-invalid", "true");
+  }
+  function focusField(id) {
+    var el = $(id);
+    el.focus();
+    el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  ["name", "phone", "date", "time", "pickup"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      var box = $("err" + id.charAt(0).toUpperCase() + id.slice(1));
+      if (box) box.textContent = "";
+      $(id).setAttribute("aria-invalid", "false");
+    });
+    $(id).addEventListener("change", function () {
+      var box = $("err" + id.charAt(0).toUpperCase() + id.slice(1));
+      if (box) box.textContent = "";
+      $(id).setAttribute("aria-invalid", "false");
+    });
+  });
+
   $("bookingForm").addEventListener("submit", function (e) {
     e.preventDefault();
+    clearFieldErrors();
     var missing = [];
-    if (!$("name").value.trim()) missing.push(T("missName"));
-    if (!$("phone").value.trim()) missing.push(T("missPhone"));
-    if (!$("date").value) missing.push(T("missDate"));
-    if (!$("time").value) missing.push(T("missTime"));
-    if (!$("pickup").value.trim()) missing.push(T("missPickup"));
+    if (!$("name").value.trim()) missing.push(["name", T("missName")]);
+    if (!$("phone").value.trim()) missing.push(["phone", T("missPhone")]);
+    if (!$("date").value) missing.push(["date", T("missDate")]);
+    if (!$("time").value) missing.push(["time", T("missTime")]);
+    if (!$("pickup").value.trim()) missing.push(["pickup", T("missPickup")]);
     if (missing.length) {
-      $("formError").textContent = T("errPrefix") + missing.join(LANG === "ar" ? "، " : ", ");
+      missing.forEach(function (m) { markFieldError(m[0], T("errPrefix") + m[1]); });
+      $("formError").textContent = T("errPrefix") + missing.map(function (m) { return m[1]; }).join(LANG === "ar" ? "، " : ", ");
+      focusField(missing[0][0]);
       return;
     }
     var phoneDigits = $("phone").value.replace(/[^0-9]/g, "");
     if (!/^[0-9]{7,15}$/.test(phoneDigits)) {
-      $("formError").textContent = LANG === "ar" ? "اكتب رقم موبايل صحيح بكود الدولة، مثال +20 أو +966" : "Please enter a valid mobile number with country code, e.g. +20 or +966";
-      $("phone").focus();
+      var phoneMsg = LANG === "ar" ? "اكتب رقم موبايل صحيح بكود الدولة، مثال +20 أو +966" : "Please enter a valid mobile number with country code, e.g. +20 or +966";
+      markFieldError("phone", phoneMsg);
+      $("formError").textContent = phoneMsg;
+      focusField("phone");
       return;
     }
     var todayStr = new Date(); todayStr = todayStr.getFullYear() + "-" + String(todayStr.getMonth()+1).padStart(2,"0") + "-" + String(todayStr.getDate()).padStart(2,"0");
     if ($("date").value < todayStr) {
-      $("formError").textContent = LANG === "ar" ? "التاريخ ده عدى، اختار تاريخ من النهاردة وطالع" : "That date has passed, please pick today or later";
-      $("date").focus();
+      var dateMsg = LANG === "ar" ? "التاريخ ده عدى، اختار تاريخ من النهاردة وطالع" : "That date has passed, please pick today or later";
+      markFieldError("date", dateMsg);
+      $("formError").textContent = dateMsg;
+      focusField("date");
       return;
     }
     $("formError").textContent = "";
@@ -929,6 +966,8 @@ if (typeof document !== "undefined") {
     if (!copyResetTimer) $("copyBookingBtn").textContent = T("copyBtn");
     if (!$("copyFail").hidden) $("copyFail").textContent = T("copyFail");
     $("formError").textContent = "";
+    document.querySelectorAll(".field-error").forEach(function (el) { el.textContent = ""; });
+    document.querySelectorAll("[aria-invalid]").forEach(function (el) { el.setAttribute("aria-invalid", "false"); });
     updateEstimate();
   }
 
@@ -1093,6 +1132,38 @@ html{scroll-behavior:auto}
       if (r.top < window.innerHeight && r.bottom > 0) el.classList.remove("rv");
     });
   }, 4000);
+})();
+</script>
+
+<style id="rules-2026-12-31">
+/* Rules applied 2026-12-31: smart header + field errors. Light CSS only. */
+header{transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s;will-change:transform}
+header.is-hidden{transform:translateY(calc(-100% - 36px));visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s}
+.field-error{display:block;color:#ff9a8a;font-size:14px;font-weight:700;line-height:1.5;margin-top:5px}
+.field-error:empty{display:none}
+input[aria-invalid="true"]{border-color:#ff9a8a!important;box-shadow:0 0 0 2px rgba(255,154,138,.18)}
+.gallery img{background:#101623}
+.eyebrow::before,.eyebrow::after{content:none}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
+</style>
+<script>
+(function(){
+  var header=document.querySelector('header');
+  if(!header)return;
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastY=window.scrollY||0,ticking=false;
+  function update(){
+    var y=window.scrollY||0,dy=y-lastY;
+    var langOpen=document.querySelector('.lang-list:not([hidden])');
+    var busy=header.contains(document.activeElement)||langOpen;
+    if(reduced||busy||y<160||dy<-4)header.classList.remove('is-hidden');
+    else if(dy>6)header.classList.add('is-hidden');
+    lastY=y;ticking=false;
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  header.addEventListener('focusin',function(){header.classList.remove('is-hidden')});
 })();
 </script>
 </body>
