@@ -112,6 +112,7 @@ input,select,textarea{width:100%;max-width:100%;font:inherit;font-size:16px;padd
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
 select option{color:#111}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){#airportFields .row2{grid-template-columns:1fr}}
 .estimate{border:1px solid var(--gold);background:linear-gradient(165deg,rgba(212,175,55,.16),rgba(212,175,55,.04));border-radius:16px;padding:20px;margin-top:22px}
 .estimate .total{font-size:36px;font-weight:900}
 .estimate .detail{font-size:15px;color:#d9e0ec}
@@ -366,6 +367,31 @@ html{scroll-padding-top:118px}
           </select>
           <p class="note" style="margin-top:6px">نفس الباقة كل يوم، والسعر التقديري بيتحسب على عدد الأيام.</p>
         </div>
+        <div id="airportFields" hidden>
+          <div class="row2">
+            <div>
+              <label for="airportDirection" id="airportDirectionLabel">رايح المطار ولا جاي منه؟ *</label>
+              <select id="airportDirection" aria-describedby="errAirportDirection">
+                <option value="">اختار الاتجاه</option>
+                <option value="to">رايح المطار (توصيل)</option>
+                <option value="from">جاي من المطار (استقبال)</option>
+              </select><span class="field-error" id="errAirportDirection"></span>
+            </div>
+            <div>
+              <label for="airportArea" id="airportAreaLabel">هاخدك منين؟ *</label>
+              <select id="airportArea" aria-describedby="errAirportArea">
+                <option value="">اختار المنطقة</option>
+                <option value="nasrCity">مدينة نصر — 650 ج.م</option>
+                <option value="heliopolis">مصر الجديدة — 650 ج.م</option>
+                <option value="tagamoa">التجمع — 750 ج.م</option>
+                <option value="downtown">وسط البلد — 750 ج.م</option>
+                <option value="maadi">المعادي — 750 ج.م</option>
+                <option value="zayed">الشيخ زايد — 950 ج.م</option>
+              </select><span class="field-error" id="errAirportArea"></span>
+            </div>
+          </div>
+          <p class="note" id="airportPriceNote" aria-live="polite" style="font-weight:800;color:var(--gold2)"></p>
+        </div>
         <label for="pickup">مكان الركوب *</label>
         <input id="pickup" type="text" placeholder="المنطقة والعنوان بالتفصيل" required aria-describedby="errPickup"><span class="field-error" id="errPickup"></span>
         <label for="destination">الوجهة (اختياري)</label>
@@ -514,6 +540,50 @@ if (typeof document !== "undefined") {
     return str;
   }
 
+  // اختيار منطقة واتجاه حجز المطار — ترجمات الـ11 لغة
+  var AIRPORT_PRICES = { nasrCity: 650, heliopolis: 650, tagamoa: 750, downtown: 750, maadi: 750, zayed: 950 };
+  var AIRPORT_I18N = {
+    ar: { dirLabel: "رايح المطار ولا جاي منه؟ *", chooseDir: "اختار الاتجاه", to: "رايح المطار (توصيل)", from: "جاي من المطار (استقبال)", areaFrom: "هاخدك منين؟ *", areaTo: "هوصلك فين؟ *", chooseArea: "اختار المنطقة", priceLine: "سعر مشوارك: {price} ج.م — {area}", missDir: "اتجاه مشوار المطار", missArea: "منطقة المطار", msgDir: "اتجاه المطار", msgArea: "المنطقة", msgPrice: "سعر المطار", areas: { nasrCity: "مدينة نصر", heliopolis: "مصر الجديدة", tagamoa: "التجمع", downtown: "وسط البلد", maadi: "المعادي", zayed: "الشيخ زايد" } },
+    en: { dirLabel: "To the airport or from the airport? *", chooseDir: "Choose direction", to: "To the airport (drop-off)", from: "From the airport (pickup)", areaFrom: "Where shall we pick you up? *", areaTo: "Where shall we take you? *", chooseArea: "Choose your area", priceLine: "Your price: {price} EGP — {area}", missDir: "the airport direction", missArea: "the airport area", msgDir: "Airport direction", msgArea: "Area", msgPrice: "Airport price", areas: { nasrCity: "Nasr City", heliopolis: "Heliopolis", tagamoa: "New Cairo (Tagamoa)", downtown: "Downtown", maadi: "Maadi", zayed: "Sheikh Zayed" } },
+    de: { dirLabel: "Zum Flughafen oder vom Flughafen? *", chooseDir: "Richtung wählen", to: "Zum Flughafen (Fahrt)", from: "Vom Flughafen (Abholung)", areaFrom: "Wo holen wir Sie ab? *", areaTo: "Wohin bringen wir Sie? *", chooseArea: "Gebiet wählen", priceLine: "Ihr Preis: {price} EGP — {area}", missDir: "die Flughafenrichtung", missArea: "das Flughafengebiet", msgDir: "Flughafenrichtung", msgArea: "Gebiet", msgPrice: "Flughafenpreis", areas: { nasrCity: "Nasr City", heliopolis: "Heliopolis", tagamoa: "Neu-Kairo (Tagamoa)", downtown: "Innenstadt", maadi: "Maadi", zayed: "Sheikh Zayed" } },
+    fr: { dirLabel: "Vers l'aéroport ou depuis l'aéroport ? *", chooseDir: "Choisir le sens", to: "Vers l'aéroport (dépose)", from: "Depuis l'aéroport (prise en charge)", areaFrom: "Où venons-nous vous chercher ? *", areaTo: "Où vous emmenons-nous ? *", chooseArea: "Choisir votre secteur", priceLine: "Votre prix : {price} EGP — {area}", missDir: "le sens du trajet aéroport", missArea: "le secteur pour l'aéroport", msgDir: "Sens aéroport", msgArea: "Secteur", msgPrice: "Prix aéroport", areas: { nasrCity: "Nasr City", heliopolis: "Héliopolis", tagamoa: "Nouveau Caire (Tagamoa)", downtown: "Centre-ville", maadi: "Maadi", zayed: "Cheikh Zayed" } },
+    nl: { dirLabel: "Naar de luchthaven of vanaf de luchthaven? *", chooseDir: "Kies richting", to: "Naar de luchthaven (brengen)", from: "Vanaf de luchthaven (ophalen)", areaFrom: "Waar halen we u op? *", areaTo: "Waar brengen we u heen? *", chooseArea: "Kies uw wijk", priceLine: "Uw prijs: {price} EGP — {area}", missDir: "de luchthavenrichting", missArea: "de luchthavenwijk", msgDir: "Luchthavenrichting", msgArea: "Wijk", msgPrice: "Luchthavenprijs", areas: { nasrCity: "Nasr City", heliopolis: "Heliopolis", tagamoa: "Nieuw-Caïro (Tagamoa)", downtown: "Centrum", maadi: "Maadi", zayed: "Sheikh Zayed" } },
+    ko: { dirLabel: "공항으로 가시나요, 공항에서 오시나요? *", chooseDir: "방향 선택", to: "공항으로 (샌딩)", from: "공항에서 (픽업)", areaFrom: "어디에서 모실까요? *", areaTo: "어디로 모실까요? *", chooseArea: "지역 선택", priceLine: "요금: {price} EGP — {area}", missDir: "공항 방향", missArea: "공항 지역", msgDir: "공항 방향", msgArea: "지역", msgPrice: "공항 요금", areas: { nasrCity: "나스르시티", heliopolis: "헬리오폴리스", tagamoa: "뉴카이로(타가모아)", downtown: "다운타운", maadi: "마디", zayed: "셰이크 자이드" } },
+    zh: { dirLabel: "去机场还是从机场来？*", chooseDir: "选择方向", to: "去机场（送机）", from: "从机场来（接机）", areaFrom: "在哪里接您？*", areaTo: "送您到哪里？*", chooseArea: "选择区域", priceLine: "您的价格：{price} EGP — {area}", missDir: "机场方向", missArea: "机场区域", msgDir: "机场方向", msgArea: "区域", msgPrice: "机场价格", areas: { nasrCity: "纳斯尔城", heliopolis: "赫利奥波利斯", tagamoa: "新开罗（Tagamoa）", downtown: "市中心", maadi: "马迪", zayed: "谢赫扎耶德" } },
+    hi: { dirLabel: "हवाई अड्डे जाना है या हवाई अड्डे से आना है? *", chooseDir: "दिशा चुनें", to: "हवाई अड्डे की ओर (ड्रॉप)", from: "हवाई अड्डे से (पिकअप)", areaFrom: "हम आपको कहाँ से लें? *", areaTo: "हम आपको कहाँ ले जाएँ? *", chooseArea: "अपना क्षेत्र चुनें", priceLine: "आपकी कीमत: {price} EGP — {area}", missDir: "हवाई अड्डे की दिशा", missArea: "हवाई अड्डे का क्षेत्र", msgDir: "हवाई अड्डे की दिशा", msgArea: "क्षेत्र", msgPrice: "हवाई अड्डे की कीमत", areas: { nasrCity: "नासर सिटी", heliopolis: "हेलियोपोलिस", tagamoa: "न्यू काहिरा (Tagamoa)", downtown: "डाउनटाउन", maadi: "मादी", zayed: "शेख ज़ायेद" } },
+    ru: { dirLabel: "В аэропорт или из аэропорта? *", chooseDir: "Выберите направление", to: "В аэропорт (трансфер)", from: "Из аэропорта (встреча)", areaFrom: "Где вас забрать? *", areaTo: "Куда вас отвезти? *", chooseArea: "Выберите район", priceLine: "Ваша цена: {price} EGP — {area}", missDir: "направление аэропорта", missArea: "район аэропорта", msgDir: "Направление аэропорта", msgArea: "Район", msgPrice: "Цена аэропорта", areas: { nasrCity: "Наср-Сити", heliopolis: "Гелиополис", tagamoa: "Новый Каир (Тагамоа)", downtown: "Центр города", maadi: "Маади", zayed: "Шейх-Зайед" } },
+    es: { dirLabel: "¿Al aeropuerto o desde el aeropuerto? *", chooseDir: "Elige el sentido", to: "Al aeropuerto (traslado)", from: "Desde el aeropuerto (recogida)", areaFrom: "¿Dónde te recogemos? *", areaTo: "¿Dónde te llevamos? *", chooseArea: "Elige tu zona", priceLine: "Tu precio: {price} EGP — {area}", missDir: "el sentido del aeropuerto", missArea: "la zona del aeropuerto", msgDir: "Sentido aeropuerto", msgArea: "Zona", msgPrice: "Precio aeropuerto", areas: { nasrCity: "Nasr City", heliopolis: "Heliópolis", tagamoa: "Nuevo Cairo (Tagamoa)", downtown: "Centro", maadi: "Maadi", zayed: "Sheikh Zayed" } },
+    it: { dirLabel: "Verso l'aeroporto o dall'aeroporto? *", chooseDir: "Scegli la direzione", to: "Verso l'aeroporto (trasferimento)", from: "Dall'aeroporto (ritiro)", areaFrom: "Dove veniamo a prenderti? *", areaTo: "Dove ti portiamo? *", chooseArea: "Scegli la tua zona", priceLine: "Il tuo prezzo: {price} EGP — {area}", missDir: "la direzione aeroporto", missArea: "la zona aeroporto", msgDir: "Direzione aeroporto", msgArea: "Zona", msgPrice: "Prezzo aeroporto", areas: { nasrCity: "Nasr City", heliopolis: "Eliopoli", tagamoa: "Nuova Cairo (Tagamoa)", downtown: "Centro", maadi: "Maadi", zayed: "Sheikh Zayed" } }
+  };
+  function AT(key, vars) {
+    var dict = AIRPORT_I18N[LANG] || AIRPORT_I18N.ar;
+    var str = dict[key] || AIRPORT_I18N.ar[key] || key;
+    if (vars) Object.keys(vars).forEach(function (k) { str = str.split("{" + k + "}").join(vars[k]); });
+    return str;
+  }
+  function airportAreaName() {
+    var dict = AIRPORT_I18N[LANG] || AIRPORT_I18N.ar;
+    return dict.areas[$("airportArea").value] || "";
+  }
+  function syncAirportFields() {
+    var airport = $("service").value === "airport";
+    $("airportFields").hidden = !airport;
+    var dir = $("airportDirection"), area = $("airportArea");
+    $("airportDirectionLabel").textContent = AT("dirLabel");
+    dir.options[0].textContent = AT("chooseDir");
+    dir.options[1].textContent = AT("to");
+    dir.options[2].textContent = AT("from");
+    $("airportAreaLabel").textContent = AT(dir.value === "from" ? "areaTo" : "areaFrom");
+    area.options[0].textContent = AT("chooseArea");
+    for (var i = 1; i < area.options.length; i++) {
+      var v = area.options[i].value;
+      var dict = AIRPORT_I18N[LANG] || AIRPORT_I18N.ar;
+      area.options[i].textContent = dict.areas[v] + " — " + fmt(AIRPORT_PRICES[v]) + " " + CUR();
+    }
+    var price = AIRPORT_PRICES[area.value];
+    $("airportPriceNote").textContent = price ? AT("priceLine", { price: fmt(price), area: airportAreaName() }) : "";
+  }
+
   // الإجمالي بيتدحرج بسلاسة لما السعر يتغير (روح NumberFlow من غير مكتبة)
   var shownTotal = null, totalRaf = 0;
   function setTotalText(txt) {
@@ -559,9 +629,16 @@ if (typeof document !== "undefined") {
     $("flightWrap").hidden = !airport;
     $("daysWrap").hidden = airport;
     $("airportNote").hidden = !airport;
+    syncAirportFields();
     if (airport) {
-      setTotalText(LANG === "ar" ? "من 650 لـ950 ج.م" : "650–950 EGP");
-      $("detail").textContent = "";
+      var areaPrice = AIRPORT_PRICES[$("airportArea").value];
+      if (areaPrice) {
+        setTotalText(fmt(areaPrice) + " " + CUR());
+        $("detail").textContent = airportAreaName();
+      } else {
+        setTotalText(LANG === "ar" ? "من 650 لـ950 ج.م" : "650–950 EGP");
+        $("detail").textContent = "";
+      }
       $("saved").textContent = "";
       return null;
     }
@@ -577,7 +654,7 @@ if (typeof document !== "undefined") {
     return r;
   }
 
-  ["service", "hours", "km", "days"].forEach(function (id) {
+  ["service", "hours", "km", "days", "airportDirection", "airportArea"].forEach(function (id) {
     $(id).addEventListener("input", updateEstimate);
     $(id).addEventListener("change", updateEstimate);
   });
@@ -671,7 +748,7 @@ if (typeof document !== "undefined") {
   });
 
   function clearFieldErrors() {
-    ["name", "phone", "date", "time", "pickup"].forEach(function (id) {
+    ["name", "phone", "date", "time", "pickup", "airportDirection", "airportArea"].forEach(function (id) {
       var box = $("err" + id.charAt(0).toUpperCase() + id.slice(1));
       if (box) box.textContent = "";
       $(id).setAttribute("aria-invalid", "false");
@@ -687,7 +764,7 @@ if (typeof document !== "undefined") {
     el.focus();
     el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
-  ["name", "phone", "date", "time", "pickup"].forEach(function (id) {
+  ["name", "phone", "date", "time", "pickup", "airportDirection", "airportArea"].forEach(function (id) {
     $(id).addEventListener("input", function () {
       var box = $("err" + id.charAt(0).toUpperCase() + id.slice(1));
       if (box) box.textContent = "";
@@ -708,6 +785,8 @@ if (typeof document !== "undefined") {
     if (!$("phone").value.trim()) missing.push(["phone", T("missPhone")]);
     if (!$("date").value) missing.push(["date", T("missDate")]);
     if (!$("time").value && !$("timeUnknown").checked) missing.push(["time", T("missTime")]);
+    if ($("service").value === "airport" && !$("airportDirection").value) missing.push(["airportDirection", AT("missDir")]);
+    if ($("service").value === "airport" && !$("airportArea").value) missing.push(["airportArea", AT("missArea")]);
     if (!$("pickup").value.trim()) missing.push(["pickup", T("missPickup")]);
     if (missing.length) {
       missing.forEach(function (m) { markFieldError(m[0], T("errPrefix") + m[1]); });
@@ -752,7 +831,9 @@ if (typeof document !== "undefined") {
       lines.push(T("msg_total") + ": " + fmt(r.total * days) + " " + T("msg_cur"));
     } else {
       lines.push(T("msg_trip") + ": " + T("msg_airport"));
-      lines.push(T("msg_airportEst"));
+      lines.push(AT("msgDir") + ": " + AT($("airportDirection").value));
+      lines.push(AT("msgArea") + ": " + airportAreaName());
+      lines.push(AT("msgPrice") + ": " + fmt(AIRPORT_PRICES[$("airportArea").value]) + " " + T("msg_cur"));
       if ($("flight").value.trim()) lines.push(T("msg_flight") + ": " + $("flight").value.trim());
     }
     var daysCount = airport ? 1 : (parseInt($("days").value, 10) || 1);
@@ -775,7 +856,7 @@ if (typeof document !== "undefined") {
   });
   // «مش عارف لسه» + حفظ بيانات الفورم على نفس الجهاز عشان الريفريش ما يمسحهاش
   var FORM_KEY = "meshwarak-booking-form";
-  var FORM_FIELDS = ["service", "hours", "km", "days", "name", "phone", "date", "time", "pickup", "destination", "passengers", "flight", "notes"];
+  var FORM_FIELDS = ["service", "hours", "km", "days", "name", "phone", "date", "time", "airportDirection", "airportArea", "pickup", "destination", "passengers", "flight", "notes"];
   function syncTimeUnknown() {
     var unknown = $("timeUnknown").checked;
     $("time").disabled = unknown;
