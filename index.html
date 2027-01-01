@@ -218,14 +218,14 @@ html{scroll-padding-top:118px}
 .news-ticker--ride{background:linear-gradient(90deg,#07090f,#241a08 55%,#0c101c);color:#f4f1e8;border-bottom:1px solid rgba(212,175,55,.65);box-shadow:0 2px 14px rgba(212,175,55,.16)}
 .news-ticker--ride .news-ticker__dot{color:#f1d27a}
 
-/* Welcome 2027 effect (temporary, auto-expires end of 2027-01-05 Cairo) */
-.welcome2027-strip{text-align:center;font-size:14px;font-weight:800;padding:7px 10px;background:linear-gradient(90deg,#7a5b12,#b8912a,#7a5b12);color:#fff8e1}
-.welcome2027-year{font-family:"Cairo","Tajawal",sans-serif;font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.2;margin:0 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.65)}
-.welcome2027-shine{background:linear-gradient(100deg,#f6e27a 20%,#fffbe6 40%,#d4af37 60%,#f6e27a 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcome2027-shine 4.5s ease-in-out infinite}
+/* Welcome 2027 effect (temporary, auto-expires end of 2027-01-20 Cairo) */
+.welcome2027-strip{text-align:center;font-size:14px;font-weight:800;padding:7px 10px;background:linear-gradient(100deg,#7a5b12,#c9a13b 35%,#f1d27a 50%,#c9a13b 65%,#7a5b12);background-size:220% 100%;animation:welcome2027-shine 6s ease-in-out infinite;color:#fff8e1;text-shadow:0 1px 6px rgba(0,0,0,.45);box-shadow:inset 0 -1px 0 rgba(241,210,122,.75)}
+.welcome2027-year{font-family:"Cairo","Tajawal",sans-serif;font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.2;margin:0 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.65),0 0 26px rgba(241,210,122,.45)}
+.welcome2027-shine{background:linear-gradient(100deg,#f6e27a 15%,#fffbe6 38%,#ffe98a 50%,#d4af37 65%,#f6e27a 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcome2027-shine 3.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(241,210,122,.55))}
 @keyframes welcome2027-shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
 #welcome2027Fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
 @media(max-width:560px){.welcome2027-strip{font-size:13px;padding:6px 8px}}
-@media (prefers-reduced-motion:reduce){.welcome2027-shine{animation:none}}
+@media (prefers-reduced-motion:reduce){.welcome2027-shine,.welcome2027-strip{animation:none}}
 </style>
 </head>
 <body>
@@ -1334,8 +1334,8 @@ body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function () {
-  // تأثير ترحيب ويلكم 2027 — مؤقت 5 أيام، بيختفي لوحده بعد نهاية 2027-01-05 بتوقيت القاهرة
-  var END = Date.parse("2027-01-05T23:59:59+02:00");
+  // تأثير ترحيب ويلكم 2027 — مؤقت لحد 20 يناير، بيختفي لوحده بعد نهاية 2027-01-20 بتوقيت القاهرة
+  var END = Date.parse("2027-01-20T23:59:59+02:00");
   var strip = document.getElementById("welcome2027Strip");
   var year = document.getElementById("welcome2027Year");
   var canvas = document.getElementById("welcome2027Fx");
@@ -1353,7 +1353,7 @@ body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
   if (!ctx) return;
   canvas.hidden = false;
   var W = 0, H = 0, parts = [], raf = null;
-  var COLORS = ["212,175,55", "241,210,122", "255,248,225"];
+  var COLORS = ["212,175,55", "241,210,122", "255,248,225", "255,215,120"];
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth; H = window.innerHeight;
@@ -1361,10 +1361,10 @@ body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function makeParts() {
-    var n = Math.max(22, Math.min(46, Math.round(W / 26)));
+    var n = Math.max(30, Math.min(62, Math.round(W / 19)));
     parts = [];
     for (var i = 0; i < n; i++) {
-      parts.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2,
+      parts.push({ x: Math.random() * W, y: Math.random() * H, r: 1.1 + Math.random() * 2.6,
         vy: .25 + Math.random() * .55, sway: Math.random() * Math.PI * 2,
         swaySpeed: .004 + Math.random() * .01, tw: Math.random() * Math.PI * 2,
         c: COLORS[i % COLORS.length], star: i % 3 === 0 });
@@ -1375,7 +1375,7 @@ body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
     ctx.fillStyle = "rgba(" + c + "," + alpha + ")";
     ctx.beginPath();
     for (var i = 0; i < 8; i++) {
-      var ang = i * Math.PI / 4, rad = (i % 2 === 0) ? r * 2.1 : r * .8;
+      var ang = i * Math.PI / 4, rad = (i % 2 === 0) ? r * 2.4 : r * .9;
       var px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
@@ -1387,7 +1387,7 @@ body{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
       var p = parts[i];
       p.y += p.vy; p.sway += p.swaySpeed; p.tw += .03;
       var x = p.x + Math.sin(p.sway) * 14;
-      var alpha = .35 + Math.abs(Math.sin(p.tw)) * .55;
+      var alpha = .45 + Math.abs(Math.sin(p.tw)) * .55;
       if (p.star) drawStar(x, p.y, p.r, alpha, p.c);
       else { ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(" + p.c + "," + alpha + ")"; ctx.fill(); }
