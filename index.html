@@ -592,31 +592,39 @@ if (typeof document !== "undefined") {
       var dict = AIRPORT_I18N[LANG] || AIRPORT_I18N.ar;
       area.options[i].textContent = dict.areas[v] + " — " + fmt(AIRPORT_PRICES[v]) + " " + CUR();
     }
-    var price = AIRPORT_PRICES[area.value];
-    $("airportPriceNote").textContent = price ? AT("priceLine", { price: fmt(price), area: airportAreaName() }) : "";
+    // سطر سعر المطار بيترسم من updateEstimate مع عداد الإجمالي عشان الرقمين يتحركوا سوا
   }
 
   // الإجمالي بيتدحرج بسلاسة لما السعر يتغير (روح NumberFlow من غير مكتبة)
+  // نفس العداد للباقات والمطار: سعر المطار وسطر «سعر مشوارك» بيتحركوا سوا بنفس الحركة
   var shownTotal = null, totalRaf = 0;
   function setTotalText(txt) {
+    // نص ثابت (مدى أسعار المطار قبل اختيار المنطقة) — shownTotal بيفضل آخر سعر
+    // عشان أول اختيار منطقة يتدحرج منه بدل ما يقفز فجأة
     if (totalRaf) cancelAnimationFrame(totalRaf);
     totalRaf = 0;
     $("total").textContent = txt;
   }
-  function rollTotal(target) {
+  function renderAirportNote(v) {
+    $("airportPriceNote").textContent = AT("priceLine", { price: fmt(Math.round(v)), area: airportAreaName() });
+  }
+  function rollTotal(target, withAirportNote) {
     var el = $("total");
+    var note = withAirportNote ? $("airportPriceNote") : null;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || shownTotal === null || shownTotal === target) {
       if (totalRaf) cancelAnimationFrame(totalRaf);
       totalRaf = 0;
       shownTotal = target;
       el.textContent = fmt(target) + " " + CUR();
+      if (note) { note.setAttribute("aria-live", "polite"); renderAirportNote(target); }
       return;
     }
     if (totalRaf) cancelAnimationFrame(totalRaf);
     var from = shownTotal, start = null, dur = 300;
     var live = el.parentElement;
     if (live) live.setAttribute("aria-live", "off");
+    if (note) note.setAttribute("aria-live", "off");
     function frame(ts) {
       if (!start) start = ts;
       var t = Math.min(1, (ts - start) / dur);
@@ -624,12 +632,14 @@ if (typeof document !== "undefined") {
       shownTotal = from + (target - from) * e;
       if (t < 1) {
         el.textContent = fmt(Math.round(shownTotal)) + " " + CUR();
+        if (note) renderAirportNote(shownTotal);
         totalRaf = requestAnimationFrame(frame);
       } else {
         totalRaf = 0;
         shownTotal = target;
         if (live) live.setAttribute("aria-live", "polite");
         el.textContent = fmt(target) + " " + CUR();
+        if (note) { note.setAttribute("aria-live", "polite"); renderAirportNote(target); }
       }
     }
     totalRaf = requestAnimationFrame(frame);
@@ -644,10 +654,12 @@ if (typeof document !== "undefined") {
     if (airport) {
       var areaPrice = AIRPORT_PRICES[$("airportArea").value];
       if (areaPrice) {
-        setTotalText(fmt(areaPrice) + " " + CUR());
+        rollTotal(areaPrice, true);
         $("detail").textContent = airportAreaName();
       } else {
         setTotalText(LANG === "ar" ? "من 650 لـ950 ج.م" : "650–950 EGP");
+        $("airportPriceNote").textContent = "";
+        $("airportPriceNote").setAttribute("aria-live", "polite");
         $("detail").textContent = "";
       }
       $("saved").textContent = "";
@@ -1244,7 +1256,7 @@ details{transition:border-color .25s var(--ease)}
 .hero .wrap > *:nth-child(2){animation-delay:.05s}.hero .wrap > *:nth-child(3){animation-delay:.1s}
 .hero .wrap > *:nth-child(4){animation-delay:.15s}.hero .wrap > *:nth-child(5){animation-delay:.2s}
 .hero .wrap > *:nth-child(6){animation-delay:.25s}.hero .wrap > *:nth-child(7){animation-delay:.3s}
-.estimate .total{font-variant-numeric:tabular-nums}
+.estimate .total,#airportPriceNote{font-variant-numeric:tabular-nums}
 .rv{opacity:0;transform:translateY(14px)}
 .rv-in{opacity:1;transform:none;transition:opacity .35s var(--ease) var(--d,0ms),transform .35s var(--ease) var(--d,0ms)}
 @media (prefers-reduced-motion:reduce){
